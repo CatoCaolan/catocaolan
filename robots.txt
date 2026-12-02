@@ -8,3 +8,6 @@ Disallow: /corner/
 # /start/ is the Orchestration Starter Kit intake form, unlinked, for people
 # the owner sends there by hand. It carries noindex in its own head.
 Disallow: /start/
+# /workflow/ is a draft of the Workflow pages, unlinked until the owner has read
+# them. Each page carries noindex in its own head. Remove both to publish.
+Disallow: /workflow/
