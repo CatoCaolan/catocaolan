@@ -3,14 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo: staff how-to builder &middot; Workflow</title>
-<meta name="description" content="A mock-up that turns an owner's spoken instructions into a staff how-to. Example output only; no AI runs on the page.">
+<title>Demo: SOP builder &middot; Workflow</title>
+<meta name="description" content="A mock-up that turns an owner's spoken walkthrough into a written SOP. Example output only; no AI runs on the page.">
 <!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
      Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
+  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  header.wf .brand a{color:var(--ink);text-decoration:none}
+  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
+    border-radius:4px;margin-right:.32em;vertical-align:.06em}
+  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
+  header.wf .meta{margin:0 0 .15rem}
+  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
+  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
   nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
   nav.site a.navbtn:hover{background:#163a31;color:#fff}
   nav.site a.navbtn[aria-current="page"]{color:#fff}
@@ -74,6 +85,13 @@
   .out ol{margin:0;padding-left:1.4rem;white-space:normal}
   .out li{margin-bottom:.35rem}
   .muted{color:var(--faint)}
+  .out table.qt{min-width:0;width:100%;margin:.8rem 0 1rem;font-size:1rem}
+  .out table.qt td{padding:.5rem .8rem .5rem 0;color:var(--ink);font-weight:400}
+  .out table.qt td small{display:block;color:var(--faint);font-size:.88rem}
+  .out table.qt td.amt{text-align:right;white-space:nowrap;padding-right:0;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .out table.qt tr.tot td{font-weight:700;border-bottom:none;border-top:2px solid var(--rule)}
+  .out .qnote{color:var(--ink);margin:0}
 
 </style>
 </head>
@@ -81,14 +99,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <h1>Staff how-to builder</h1>
-    <p class="role">Hand the busywork to AI, and get your week back.</p>
-    <p class="meta sans">
-      <span>Caolan McArthur</span>
-      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
-    </p>
+<header class="wf">
+  <div class="wrap brandrow">
+    <div>
+      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
+      <p class="brand"><a href="/workflow/">Workflow</a></p>
+      <p class="role">Automate your busywork and get your week back.</p>
+    </div>
+    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </header>
 
@@ -98,87 +116,94 @@
       <li><a href="/workflow/">Home</a></li>
       <li><a href="/workflow/services/">Services</a></li>
       <li><a href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="main">
 <div class="wrap">
+<h1 class="ptitle">SOP builder</h1>
 
   <section id="demo">
     <p class="demo-flag">Demo: example output, no AI is running on this page.</p>
-    <p class="lede">An owner talks through a task the way they'd explain it to a friend. Out comes
-      a step-by-step guide that new staff can follow.</p>
+    <p class="lede">An owner talks through a job the way they'd explain it to a new hire. Out comes
+      a written SOP, a step-by-step standard operating procedure that new staff can follow.</p>
     <div class="demo-box cform">
-      <label for="d-task">The task</label>
+      <label for="d-task">The job</label>
       <select id="d-task">
-        <option value="close">Closing up the cafe</option>
-        <option value="open">Opening the shop in the morning</option>
-        <option value="phone">Taking a phone order at the bakery</option>
+        <option value="close">Closing the kitchen (restaurant)</option>
+        <option value="truck">Morning truck check (lawn care crew)</option>
+        <option value="finish">Finishing a property (lawn care crew)</option>
       </select>
       <p class="k">What the owner said</p>
       <p class="said" id="d-in"></p>
-      <button type="button" class="cta" id="d-go">Turn it into a how-to</button>
+      <button type="button" class="cta" id="d-go">Turn it into an SOP</button>
     </div>
-    <p class="k">Staff how-to</p>
-    <div class="out" id="d-out" aria-live="polite"><span class="muted">Press "Turn it into a how-to" to see an example.</span></div>
-    <p class="asof">Demo: example output, no AI is running on this page. Used for real, the owner reads the guide, fixes anything that's
-      off, and tries it with someone new.</p>
+    <p class="k">Written SOP</p>
+    <div class="out" id="d-out" aria-live="polite"><span class="muted">Press "Turn it into an SOP" to see an example.</span></div>
+    <p class="asof">Demo: example output, no AI is running on this page. In real use, the owner reads the SOP, fixes anything that's off,
+      and tries it with someone new.</p>
     <p><a href="/workflow/about/#demos">Back to the demos</a></p>
   </section>
 <script>
 (function () {
   var T = {
     close: {
-      said: "\"Okay so at close, first flip the sign, well actually first do last call at quarter to. Then the espresso machine, you backflush it, there's the blank basket in the drawer. Count the drawer but leave a hundred in it for the morning. Oh and the milk goes back in the walk-in, people forget that. Chairs up, sweep, then the back door, and lights last.\"",
-      title: "Closing up the cafe",
-      steps: ["At 15 minutes before close, announce last call.",
-              "At closing time, flip the sign to Closed.",
-              "Put all milk back in the walk-in cooler.",
-              "Backflush the espresso machine. The blank basket is in the drawer under the machine.",
-              "Count the cash drawer. Leave $100 in it for the morning, and put the rest in the deposit bag.",
-              "Put the chairs up and sweep the floor.",
+      said: "\"Okay, closing the kitchen. Last orders at 9:30, call it out to the front. Then everything on the line gets wrapped, labeled and dated, and goes in the walk-in. Fryer off, and filter the oil if it's a Friday. Scrape the grill while it's still warm. Then wipe down, mats out, mop. Check the walk-in is at 38 or under and write it on the log. Last thing, lock the back door and tell the manager you're done.\"",
+      title: "Closing the kitchen",
+      who: "For: kitchen staff on the closing shift",
+      steps: ["At 9:30, call out last orders to the front of house.",
+              "Wrap, label and date everything on the line, and put it in the walk-in.",
+              "Turn off the fryer. On Fridays, filter the oil.",
+              "Scrape the grill while it's still warm.",
+              "Wipe down all surfaces, take the mats out, and mop.",
+              "Check that the walk-in is at 38°F or below, and write the temperature on the log.",
               "Lock the back door.",
-              "Turn off the lights last, on your way out."]
+              "Tell the manager you're done before you leave."]
     },
-    open: {
-      said: "\"Mornings, I come in the side door, alarm code's on the card I give you. Lights, then the heat if it's cold, we keep it at 66. Count the drawer, should be a hundred. Check the email for any pickups, and put the sidewalk sign out. Then unlock the front at nine.\"",
-      title: "Opening the shop",
-      steps: ["Come in through the side door and enter the alarm code from your staff card.",
-              "Turn on the lights.",
-              "If it's cold, set the heat to 66.",
-              "Count the cash drawer. It should hold $100. Tell the owner if it doesn't.",
-              "Check the shop email for any pickup orders and set them aside.",
-              "Put the sidewalk sign out.",
-              "Unlock the front door at 9:00."]
+    truck: {
+      said: "\"Before you roll out, walk around the truck and trailer. Tires look good, hitch pin's in, chains crossed. Fuel up the mowers. The blowers and trimmers take the mix in the red can, don't mix those up. Check the mower blades, and if they're dull grab the spare set. Route sheet on the clipboard, water cooler full. Strap everything down, then text the office you're heading out.\"",
+      title: "Morning truck check",
+      who: "For: crew leads, before leaving the yard",
+      steps: ["Walk around the truck and trailer. Check that the tires look full.",
+              "Check that the hitch pin is in and the safety chains are crossed.",
+              "Fuel the mowers.",
+              "Fill the blowers and trimmers from the red can only (mixed fuel).",
+              "Check the mower blades. If any are dull, take the spare set.",
+              "Put the day's route sheet on the clipboard and fill the water cooler.",
+              "Strap everything down on the trailer.",
+              "Text the office that the crew is heading out."]
     },
-    phone: {
-      said: "\"When someone calls for an order, get their name and number first, always, in case we get cut off. Then what they want, and when they're picking up. Cakes need two days. Read it back to them. Write it on a slip and clip it on the board by pickup day.\"",
-      title: "Taking a phone order",
-      steps: ["Answer with the bakery's name and your first name.",
-              "Get the caller's name and phone number first, in case the call drops.",
-              "Write down what they'd like to order.",
-              "Ask for the pickup day and time. Cakes need at least two days' notice.",
-              "Read the whole order back to them.",
-              "Write the order on a slip and clip it on the board under the pickup day."]
+    finish: {
+      said: "\"When you finish a yard, blow off the driveway and the walkways, every time, customers notice. Close the gate behind you, and check it twice if there's a dog. Take one photo of the front and one of the back. Anything odd, like a broken sprinkler head, goes on the job sheet. Then mark it done in the app so the office can send the invoice.\"",
+      title: "Finishing a property",
+      who: "For: every crew member, at the end of each job",
+      steps: ["Blow grass clippings off the driveway, walkways and steps.",
+              "Close the gate behind you. If the customer has a dog, check it twice.",
+              "Take one photo of the front yard and one of the back.",
+              "Write anything unusual on the job sheet, like a broken sprinkler head.",
+              "Mark the job done in the app so the office can send the invoice."]
     }
   };
   var sel = document.getElementById("d-task"), input = document.getElementById("d-in");
   var out = document.getElementById("d-out"), timer = null;
   function showIn() {
     input.textContent = T[sel.value].said;
-    out.innerHTML = '<span class="muted">Press "Turn it into a how-to" to see an example.</span>';
+    out.innerHTML = '<span class="muted">Press "Turn it into an SOP" to see an example.</span>';
   }
   sel.addEventListener("change", showIn);
   document.getElementById("d-go").addEventListener("click", function () {
     clearTimeout(timer);
-    out.innerHTML = '<span class="muted">Shaping the guide...</span>';
+    out.innerHTML = '<span class="muted">Writing the SOP...</span>';
     timer = setTimeout(function () {
       var t = T[sel.value];
       out.innerHTML = "";
       var h = document.createElement("strong");
-      h.textContent = "How to: " + t.title;
+      h.textContent = "SOP: " + t.title;
+      var who = document.createElement("div");
+      who.className = "muted";
+      who.textContent = t.who;
       var ol = document.createElement("ol");
       for (var i = 0; i < t.steps.length; i++) {
         var li = document.createElement("li");
@@ -186,6 +211,7 @@
         ol.appendChild(li);
       }
       out.appendChild(h);
+      out.appendChild(who);
       out.appendChild(ol);
     }, 700);
   });
@@ -198,7 +224,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Workflow is the AI service of <a href="/">Caolan McArthur</a> &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </footer>
 

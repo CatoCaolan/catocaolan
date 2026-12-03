@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About &middot; Workflow</title>
-<meta name="description" content="About Caolan McArthur, who runs Workflow, and demos you can try.">
+<meta name="description" content="About Workflow: background, what's been shipped, and demos to try.">
 <!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
      Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
+  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  header.wf .brand a{color:var(--ink);text-decoration:none}
+  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
+    border-radius:4px;margin-right:.32em;vertical-align:.06em}
+  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
+  header.wf .meta{margin:0 0 .15rem}
+  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
+  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
   nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
   nav.site a.navbtn:hover{background:#163a31;color:#fff}
   nav.site a.navbtn[aria-current="page"]{color:#fff}
@@ -50,14 +61,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <h1>About</h1>
-    <p class="role">Hand the busywork to AI, and get your week back.</p>
-    <p class="meta sans">
-      <span>Caolan McArthur</span>
-      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
-    </p>
+<header class="wf">
+  <div class="wrap brandrow">
+    <div>
+      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
+      <p class="brand"><a href="/workflow/">Workflow</a></p>
+      <p class="role">Automate your busywork and get your week back.</p>
+    </div>
+    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </header>
 
@@ -67,95 +78,87 @@
       <li><a href="/workflow/">Home</a></li>
       <li><a href="/workflow/services/">Services</a></li>
       <li><a aria-current="page" href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="main">
 <div class="wrap">
+<h1 class="ptitle">About</h1>
 
-  <section id="me">
-    <p class="lede">I'm Caolan McArthur. I work with businesses in person and online, wherever they are.</p>
-    <p>I like building things that work and leaving them in good hands. I've spent more than
-      twenty years in operations and quality assurance, and training new staff has always been my
-      favorite part.</p>
+  <section id="overview">
+    <p class="lede">Workflow is run by Caolan McArthur, with more than twenty years in operations
+      and quality assurance across manufacturing, hotel night audit, retail, customer service, food
+      service, film and television sets, and a game studio.</p>
+    <p>His work spans project management, auditing, game design, location-based app development
+      and updates, AI evaluation, and building multi-agent AI systems. Throughout, the constant has
+      been hands-on work customizing tools to the way a specific business operates.</p>
   </section>
 
   <section id="shipped">
-    <h2>What I've shipped</h2>
-    <p>Thirteen games, designed, built and shipped with a team of AI agents I designed and
-      directed. Each agent had its own job in design, coding or testing, and I built a review step
-      that checked every release before it reached players. All thirteen are live on iOS and
-      Google Play.</p>
-    <ul class="games">
-      <li>Imprompto <span>party</span></li>
-      <li>Emoji Off <span>party</span></li>
-      <li>Pair Play <span>party</span></li>
-      <li>Trivia Night <span>party</span></li>
-      <li>Same Page <span>party</span></li>
-      <li>Crowd Oracle <span>party</span></li>
-      <li>Spill It Out <span>party</span></li>
-      <li>Blackjack <span>cards</span></li>
-      <li>Spades <span>cards</span></li>
-      <li>Poker <span>cards</span></li>
-      <li>Gin Rummy <span>cards</span></li>
-      <li>Whist <span>cards</span></li>
-      <li>Hearts <span>cards</span></li>
+    <h2>What's been shipped</h2>
+    <!-- SHIPPED: more items coming from Caolan's questionnaire -->
+    <ul class="cards">
+      <li>
+        <h3>Thirteen mobile games</h3>
+        <p>Party and card games, designed, built and shipped with a team of AI agents he designed
+          and directed, with a review step that checked every release before it reached players.
+          All thirteen are live on iOS and Google Play.</p>
+      </li>
+      <li>
+        <h3>Work Tracker</h3>
+        <p>A ticket board and timesheet built for a working professional. AI adds tickets and logs
+          time from plain-language requests.</p>
+        <figure class="shot" style="margin:.6rem 0 0">
+          <img src="/workflow/img/tracker-board.png" width="1400" height="900" loading="lazy"
+            alt="Work Tracker board: To Do, In Progress, Blocked and Done columns of ticket cards, each with a priority and a due date.">
+          <figcaption>The Work Tracker board, shown with made-up sample data.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>Orchestration Starter Kit</h3>
+        <p>An AI orchestration training course, written and taught to university staff.</p>
+      </li>
     </ul>
   </section>
 
   <section id="demos">
-    <h2>Demos you can try</h2>
-    <p>Three mock-ups of the kind of help I set up. Each one runs in your browser, and its output
-      was written ahead of time, with no AI involved.</p>
+    <h2>Tour our demos</h2>
+    <p>These are sample projects that show the kind of tools Workflow builds. All data in them is
+      placeholder, not live data.</p>
     <ul class="cards two">
       <li>
+        <figure class="shot" style="margin:0 0 .8rem">
+          <a href="/workflow/demos/booking-reply/"><img src="/workflow/img/demo-booking-reply.png" width="1400" height="900" loading="lazy"
+            alt="Booking reply drafter demo: a business picker, a customer message and a draft reply."></a>
+        </figure>
         <h3>Booking reply drafter</h3>
-        <p>Pick a business and a message from a customer, and see the kind of reply draft you'd
-          get to read and send.</p>
+        <p>Pick a business and a customer message, and see the kind of reply draft that comes back
+          to read and send.</p>
         <p><a href="/workflow/demos/booking-reply/">Try the booking reply demo</a></p>
       </li>
       <li>
-        <h3>Newsletter from notes</h3>
-        <p>Tick a few rough notes from a food co-op's week, and see them turned into a newsletter
-          draft.</p>
-        <p><a href="/workflow/demos/newsletter/">Try the newsletter demo</a></p>
+        <figure class="shot" style="margin:0 0 .8rem">
+          <a href="/workflow/demos/sop-builder/"><img src="/workflow/img/demo-sop-builder.png" width="1400" height="900" loading="lazy"
+            alt="SOP builder demo: an owner's spoken walkthrough of a task and a button to turn it into an SOP."></a>
+        </figure>
+        <h3>SOP builder</h3>
+        <p>Read an owner's spoken walkthrough of a job, and see it turned into a written SOP for
+          new staff.</p>
+        <p><a href="/workflow/demos/sop-builder/">Try the SOP builder demo</a></p>
       </li>
       <li>
-        <h3>Staff how-to builder</h3>
-        <p>Read what an owner said out loud about a task, and see it shaped into a step-by-step
-          guide for new staff.</p>
-        <p><a href="/workflow/demos/how-to/">Try the how-to demo</a></p>
+        <figure class="shot" style="margin:0 0 .8rem">
+          <a href="/workflow/demos/quote-builder/"><img src="/workflow/img/demo-quote-builder.png" width="1400" height="900" loading="lazy"
+            alt="Job quote builder demo: lawn size, garden beds and a list of lawn care services to pick from."></a>
+        </figure>
+        <h3>Job quote builder</h3>
+        <p>Pick a few lawn care services and property details, and see an itemized customer quote
+          draft.</p>
+        <p><a href="/workflow/demos/quote-builder/">Try the quote builder demo</a></p>
       </li>
     </ul>
-  </section>
-
-  <section id="tracker">
-    <h2>An app in daily use: Work Tracker</h2>
-    <p>A ticket board and weekly timesheet, built for a working professional. It runs in the
-      browser and keeps everything in one file on her own computer. AI adds tickets and logs time
-      when she asks in plain words.</p>
-    <figure class="shot">
-      <img src="/workflow/img/tracker-board.png" width="1400" height="900" loading="lazy"
-        alt="Work Tracker board: To Do, In Progress, Blocked and Done columns of ticket cards, each with a priority and a due date.">
-      <figcaption>The board. Tickets move from To Do to Done, with priorities and due dates.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="/workflow/img/tracker-time.png" width="1400" height="900" loading="lazy"
-        alt="Work Tracker timesheet: one week of time entries by day, with category, task, linked ticket and hours, and a bar showing 20 of 40 hours.">
-      <figcaption>The timesheet. Each entry links to a ticket, and the week adds itself up.</figcaption>
-    </figure>
-    <p class="asof">Shown with made-up sample data.</p>
-  </section>
-
-  <section id="more">
-    <h2>More about me</h2>
-    <p>Workflow is me bringing that same approach home. Find the work that eats your week, build
-      AI help that takes the first pass at it, and leave you in charge.</p>
-    <p>My full r&eacute;sum&eacute; and portfolio are on my main site,
-      <a href="/">catocaolan.com</a>.</p>
-    <p><a class="cta" href="/workflow/estimate/">Get an instant estimate</a></p>
   </section>
 
 </div>
@@ -163,7 +166,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Workflow is the AI service of <a href="/">Caolan McArthur</a> &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </footer>
 

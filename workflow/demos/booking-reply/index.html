@@ -11,6 +11,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
+  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  header.wf .brand a{color:var(--ink);text-decoration:none}
+  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
+    border-radius:4px;margin-right:.32em;vertical-align:.06em}
+  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
+  header.wf .meta{margin:0 0 .15rem}
+  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
+  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
   nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
   nav.site a.navbtn:hover{background:#163a31;color:#fff}
   nav.site a.navbtn[aria-current="page"]{color:#fff}
@@ -74,6 +85,13 @@
   .out ol{margin:0;padding-left:1.4rem;white-space:normal}
   .out li{margin-bottom:.35rem}
   .muted{color:var(--faint)}
+  .out table.qt{min-width:0;width:100%;margin:.8rem 0 1rem;font-size:1rem}
+  .out table.qt td{padding:.5rem .8rem .5rem 0;color:var(--ink);font-weight:400}
+  .out table.qt td small{display:block;color:var(--faint);font-size:.88rem}
+  .out table.qt td.amt{text-align:right;white-space:nowrap;padding-right:0;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .out table.qt tr.tot td{font-weight:700;border-bottom:none;border-top:2px solid var(--rule)}
+  .out .qnote{color:var(--ink);margin:0}
 
 </style>
 </head>
@@ -81,14 +99,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <h1>Booking reply drafter</h1>
-    <p class="role">Hand the busywork to AI, and get your week back.</p>
-    <p class="meta sans">
-      <span>Caolan McArthur</span>
-      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
-    </p>
+<header class="wf">
+  <div class="wrap brandrow">
+    <div>
+      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
+      <p class="brand"><a href="/workflow/">Workflow</a></p>
+      <p class="role">Automate your busywork and get your week back.</p>
+    </div>
+    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </header>
 
@@ -98,28 +116,29 @@
       <li><a href="/workflow/">Home</a></li>
       <li><a href="/workflow/services/">Services</a></li>
       <li><a href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="main">
 <div class="wrap">
+<h1 class="ptitle">Booking reply drafter</h1>
 
   <section id="demo">
     <p class="demo-flag">Demo: example output, no AI is running on this page.</p>
-    <p class="lede">A customer writes in. You get a draft reply in your own voice, ready to read,
-      change and send.</p>
+    <p class="lede">A customer writes in. A draft reply comes back in your business's voice, ready
+      to read, change and send.</p>
     <div class="demo-box cform">
-      <label for="d-biz">Your business</label>
+      <label for="d-biz">The business</label>
       <select id="d-biz">
-        <option value="massage">Massage practice</option>
-        <option value="lawn">Lawn care</option>
-        <option value="tutor">Tutoring</option>
+        <option value="food">Restaurant</option>
+        <option value="lawn">Lawn care company</option>
+        <option value="clean">Cleaning company</option>
       </select>
-      <label for="d-msg">The message you got</label>
+      <label for="d-msg">The message that came in</label>
       <select id="d-msg">
-        <option value="new">Asking to book</option>
+        <option value="new">Asking to book or for a quote</option>
         <option value="move">Needs to reschedule</option>
       </select>
       <p class="k">Their message</p>
@@ -128,27 +147,27 @@
     </div>
     <p class="k">Draft reply</p>
     <div class="out" id="d-out" aria-live="polite"><span class="muted">Press "Draft a reply" to see an example.</span></div>
-    <p class="asof">Demo: example output, no AI is running on this page. In real life, a person reads every draft and changes what they
-      like before anything is sent.</p>
+    <p class="asof">Demo: example output, no AI is running on this page. All names and details are placeholders. In real use, a person
+      reads every draft and changes what they like before anything is sent.</p>
     <p><a href="/workflow/about/#demos">Back to the demos</a></p>
   </section>
 <script>
 (function () {
   var IN = {
-    massage: { "new": "Hi! Do you have anything Thursday afternoon? It would be my first visit. - Sam",
-               move: "So sorry, something came up at work. Can I move my Tuesday 2:00 to later in the week? - Robin" },
-    lawn:    { "new": "Hello, we just moved in on Elm Street and need someone for mowing every other week. Are you taking new folks? - Pat",
-               move: "Rain is coming Friday. Could you come Saturday instead? - Lee" },
-    tutor:   { "new": "My daughter is in 7th grade and struggling with fractions. Do you have weekday openings? - Jordan",
-               move: "We have a school concert Wednesday. Could we switch this week's session to Thursday? - Casey" }
+    food:  { "new": "Hi, we're planning a retirement party for about 40 people on the 18th. Do you do catering, and roughly what would it cost? - Dana",
+             move: "We have a table for 6 on Friday at 7. Could we push it to 8 and add two more people? - Marcus" },
+    lawn:  { "new": "Hello, we bought a house with a big backyard and need weekly mowing plus a spring cleanup. Are you taking new customers? - Pat",
+             move: "Rain is coming Friday. Could the crew come Saturday instead? - Lee" },
+    clean: { "new": "Hi, looking for a cleaning every other week for a 3-bedroom house, starting next month. Any openings? - Jordan",
+             move: "We have family in town Wednesday. Could this week's cleaning move to Thursday? - Casey" }
   };
   var OUT = {
-    massage: { "new": "Hi Sam,\n\nThanks for reaching out, and welcome! I'd love to see you. Thursday afternoon has a couple of openings, and you can pick the one that suits you here: [your booking link].\n\nWhen you book, there's a short form to fill out before your first visit. Plan to arrive about ten minutes early so we can settle in.\n\nSee you soon,\n[Your name]",
-               move: "Hi Robin,\n\nNo trouble at all, these things happen. I've got openings Thursday and Friday later this week. Pick whichever works here: [your booking link], and I'll free up your Tuesday spot.\n\nTake care,\n[Your name]" },
-    lawn:    { "new": "Hi Pat,\n\nWelcome to the neighborhood! Yes, I'm taking new customers, and every-other-week mowing on Elm Street fits my route nicely.\n\nI can stop by this week to take a look and give you a quote. Does a weekday morning work?\n\nThanks,\n[Your name]",
-               move: "Hi Lee,\n\nGood thinking. Saturday works. I'll plan to be there in the morning, weather permitting, and I'll text you if anything changes.\n\nThanks,\n[Your name]" },
-    tutor:   { "new": "Hi Jordan,\n\nThanks for getting in touch. Fractions trip up a lot of 7th graders, and they usually click with a bit of patient practice.\n\nI have weekday openings after school on Mondays and Wednesdays. Would either of those work? The first session is mostly getting to know each other and seeing where she's at.\n\nBest,\n[Your name]",
-               move: "Hi Casey,\n\nOf course, enjoy the concert! Thursday at the same time works on my end. I'll see you then.\n\nBest,\n[Your name]" }
+    food:  { "new": "Hi Dana,\n\nCongratulations to the guest of honor! Yes, we cater parties of 40, and the 18th is open on our calendar.\n\nOur catering menu, with per-person prices for buffet and family-style service, is here: [catering menu link]. Send over a rough budget and any dietary needs, and we'll put together a suggested menu and a written quote.\n\nWould a quick call this week work to go over the details?\n\nThanks,\n[Your name]\n[Restaurant name]",
+             move: "Hi Marcus,\n\nThanks for the heads-up. We've moved your table to 8:00 on Friday and made it a party of 8. You're all set.\n\nSee you Friday,\n[Your name]\n[Restaurant name]" },
+    lawn:  { "new": "Hi Pat,\n\nCongratulations on the new house! Yes, we're taking new customers this season, and weekly mowing plus a spring cleanup is right in our wheelhouse.\n\nOne of our crew leads can stop by this week to measure the yard and leave a written quote. Does a weekday morning work for you?\n\nThanks,\n[Your name]\n[Company name]",
+             move: "Hi Lee,\n\nGood thinking. Saturday works. The crew will be there in the morning, weather permitting, and we'll text you if anything changes.\n\nThanks,\n[Your name]\n[Company name]" },
+    clean: { "new": "Hi Jordan,\n\nThanks for reaching out. We have every-other-week openings starting next month on Tuesdays and Thursdays.\n\nYou can pick a time for a free walk-through here: [your booking link]. After the walk-through, we'll send a set price for each visit.\n\nBest,\n[Your name]\n[Company name]",
+             move: "Hi Casey,\n\nOf course, enjoy the visit! Thursday at the same time works on our end, and your crew will see you then.\n\nBest,\n[Your name]\n[Company name]" }
   };
   var biz = document.getElementById("d-biz"), msg = document.getElementById("d-msg");
   var input = document.getElementById("d-in"), out = document.getElementById("d-out");
@@ -173,7 +192,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Workflow is the AI service of <a href="/">Caolan McArthur</a> &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </footer>
 

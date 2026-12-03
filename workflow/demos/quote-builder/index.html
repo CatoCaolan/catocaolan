@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: job quote builder &middot; Workflow</title>
+<meta name="description" content="A mock-up that turns lawn care services and property details into an itemized quote. Example output only; no AI runs on the page.">
+<!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
+     Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<style>
+  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
+  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  header.wf .brand a{color:var(--ink);text-decoration:none}
+  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
+    border-radius:4px;margin-right:.32em;vertical-align:.06em}
+  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
+  header.wf .meta{margin:0 0 .15rem}
+  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
+  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
+  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
+  nav.site a.navbtn:hover{background:#163a31;color:#fff}
+  nav.site a.navbtn[aria-current="page"]{color:#fff}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
+  .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
+    border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:2rem;
+    font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .steps strong{display:block;color:var(--ink);font-size:1.1rem}
+  .facts{padding-left:1.2rem;color:var(--soft)}
+  .facts li{margin-bottom:.45rem}
+  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
+  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
+  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
+  .cards p{font-size:1.02rem;margin:0 0 .4rem}
+  .cards p:last-child{margin-bottom:0}
+  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
+  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
+  .bigcta p{margin:0}
+  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
+  .svc:last-of-type{border-bottom:none}
+  .svc p{margin:0 0 .5rem}
+  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
+  .soon{border-style:dashed !important;background:transparent !important}
+  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
+    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
+  .shot{margin:0 0 1.4rem}
+  .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+  .shot figcaption{color:var(--soft);font-size:.95rem;margin-top:.4rem}
+
+  .cform{max-width:36rem;margin:0 0 1.2rem}
+  .cform label{display:block;font-weight:600;color:var(--ink);margin:1rem 0 .3rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .cform input:not([type=radio]):not([type=checkbox]),.cform textarea,.cform select{width:100%;font:inherit;font-size:1.05rem;
+    padding:.6rem .7rem;border:1.5px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink);min-height:2.9rem}
+  .cform input:focus-visible,.cform textarea:focus-visible,.cform select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+  .cform [aria-invalid="true"]{border-color:#a3281f !important}
+  .cform fieldset{border:none;padding:0;margin:1.6rem 0 1.2rem;min-width:0}
+  .cform legend{font-weight:700;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:1.15rem;padding:0;margin:0 0 .3rem}
+  .cform .hint{display:block;font-weight:400;color:var(--faint);font-size:.92rem;margin:.1rem 0 .5rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .cform button{border:none;cursor:pointer}
+  .opts{display:grid;gap:.5rem;grid-template-columns:minmax(0,1fr);margin:.4rem 0 0}
+  @media (min-width:36rem){.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cform label.opt{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:0;padding:.7rem .8rem;
+    border:1.5px solid var(--line);border-radius:5px;background:#fff;min-height:2.9rem;cursor:pointer;color:var(--ink)}
+  .cform label.opt input{width:1.3rem;height:1.3rem;margin:.1rem 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  .cform label.opt:has(input:checked){border-color:var(--accent);background:#eef3f1}
+  .cform label.opt strong{display:block;font-weight:600}
+  .cform label.opt small{display:block;color:var(--soft);font-size:.92rem;line-height:1.4;margin-top:.15rem}
+  .status{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem;color:#a3281f;min-height:1.2rem;margin:.4rem 0 0}
+
+  .demo-box{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem;margin:0 0 1.2rem}
+  .said{font-style:italic;color:var(--soft);border-left:3px solid var(--rule);padding-left:.9rem;margin:0 0 1rem}
+  .out{white-space:pre-line;background:#fff;border:1.5px dashed var(--rule);border-radius:5px;padding:1rem;color:var(--ink);
+    font-size:1.05rem;min-height:4rem}
+  .out ol{margin:0;padding-left:1.4rem;white-space:normal}
+  .out li{margin-bottom:.35rem}
+  .muted{color:var(--faint)}
+  .out table.qt{min-width:0;width:100%;margin:.8rem 0 1rem;font-size:1rem}
+  .out table.qt td{padding:.5rem .8rem .5rem 0;color:var(--ink);font-weight:400}
+  .out table.qt td small{display:block;color:var(--faint);font-size:.88rem}
+  .out table.qt td.amt{text-align:right;white-space:nowrap;padding-right:0;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .out table.qt tr.tot td{font-weight:700;border-bottom:none;border-top:2px solid var(--rule)}
+  .out .qnote{color:var(--ink);margin:0}
+
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wf">
+  <div class="wrap brandrow">
+    <div>
+      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
+      <p class="brand"><a href="/workflow/">Workflow</a></p>
+      <p class="role">Automate your busywork and get your week back.</p>
+    </div>
+    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+  </div>
+</header>
+
+<nav class="site" aria-label="Workflow">
+  <div class="wrap">
+    <ul>
+      <li><a href="/workflow/">Home</a></li>
+      <li><a href="/workflow/services/">Services</a></li>
+      <li><a href="/workflow/about/">About</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap">
+<h1 class="ptitle">Job quote builder</h1>
+
+  <section id="demo">
+    <p class="demo-flag">Demo: example output, no AI is running on this page.</p>
+    <p class="lede">A lawn care owner picks the property details and a few services. Out comes a
+      clean, itemized quote draft, ready to check and send to the customer.</p>
+    <div class="demo-box cform">
+      <label for="d-cust">Customer name</label>
+      <input id="d-cust" maxlength="60" value="Pat Rivera">
+      <label for="d-size">Lawn size</label>
+      <select id="d-size">
+        <option value="s">Small (under 1/4 acre)</option>
+        <option value="m" selected>Medium (1/4 to 1/2 acre)</option>
+        <option value="l">Large (1/2 to 1 acre)</option>
+      </select>
+      <label for="d-beds">Garden beds</label>
+      <select id="d-beds">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+      <fieldset>
+        <legend>Services</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q" value="cleanup" checked><span>Spring cleanup</span></label>
+          <label class="opt"><input type="checkbox" name="q" value="mow" checked><span>Weekly mowing, full season</span></label>
+          <label class="opt"><input type="checkbox" name="q" value="mulch" checked><span>Mulch for garden beds</span></label>
+          <label class="opt"><input type="checkbox" name="q" value="hedge"><span>Hedge trimming</span></label>
+          <label class="opt"><input type="checkbox" name="q" value="aerate"><span>Aeration and overseeding</span></label>
+        </div>
+      </fieldset>
+      <button type="button" class="cta" id="d-go">Build the quote</button>
+    </div>
+    <p class="k">Quote draft</p>
+    <div class="out" id="d-out" aria-live="polite"><span class="muted">Press "Build the quote" to see an example.</span></div>
+    <p class="asof">Demo: example output, no AI is running on this page. The rates are placeholders. In real use, the prices come from the
+      owner's own rate sheet, and the owner reads every quote before it goes out.</p>
+    <p><a href="/workflow/about/#demos">Back to the demos</a></p>
+  </section>
+<script>
+(function () {
+  // Placeholder rates. Every total below is plain arithmetic on these numbers.
+  var SIZES = {
+    s: { label: "Small lawn (under 1/4 acre)" },
+    m: { label: "Medium lawn (1/4 to 1/2 acre)" },
+    l: { label: "Large lawn (1/2 to 1 acre)" }
+  };
+  var VISITS = 26; // weekly mowing, April through September
+  var RATES = {
+    cleanup: { name: "Spring cleanup (leaves, sticks and bed edges)", s: 225, m: 325, l: 450 },
+    mow:     { name: "Weekly mowing, trimming and blowing", s: 45, m: 60, l: 80 },
+    mulch:   { name: "Mulch, delivered and spread", perBed: 95 },
+    hedge:   { name: "Hedge trimming", flat: 150 },
+    aerate:  { name: "Aeration and overseeding", s: 175, m: 250, l: 350 }
+  };
+  var ORDER = ["cleanup", "mow", "mulch", "hedge", "aerate"];
+
+  function money(n) { return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function buildQuote(size, beds, picks) {
+    var lines = [], total = 0;
+    for (var i = 0; i < ORDER.length; i++) {
+      var k = ORDER[i];
+      if (picks.indexOf(k) < 0) { continue; }
+      var r = RATES[k], detail, amount;
+      if (k === "mow") {
+        amount = r[size] * VISITS;
+        detail = VISITS + " visits at " + money(r[size]);
+      } else if (k === "mulch") {
+        amount = r.perBed * beds;
+        detail = beds + (beds === 1 ? " bed" : " beds") + " at " + money(r.perBed);
+      } else if (r.flat) {
+        amount = r.flat;
+        detail = "Flat rate";
+      } else {
+        amount = r[size];
+        detail = SIZES[size].label;
+      }
+      lines.push({ name: r.name, detail: detail, amount: amount });
+      total += amount;
+    }
+    return { lines: lines, total: total };
+  }
+
+  var out = document.getElementById("d-out"), timer = null;
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+
+  document.getElementById("d-go").addEventListener("click", function () {
+    var size = document.getElementById("d-size").value;
+    var beds = parseInt(document.getElementById("d-beds").value, 10);
+    var name = document.getElementById("d-cust").value.trim() || "Customer";
+    var picks = [], boxes = document.querySelectorAll('input[name="q"]');
+    for (var i = 0; i < boxes.length; i++) { if (boxes[i].checked) { picks.push(boxes[i].value); } }
+    clearTimeout(timer);
+    if (!picks.length) { out.textContent = "Pick at least one service to see a quote."; return; }
+    var q = buildQuote(size, beds, picks);
+    out.innerHTML = '<span class="muted">Building the quote...</span>';
+    timer = setTimeout(function () {
+      out.innerHTML = "";
+      out.appendChild(el("strong", null, "Quote for " + name));
+      out.appendChild(el("div", "muted", SIZES[size].label + ", " + beds + (beds === 1 ? " garden bed" : " garden beds")));
+      var t = el("table", "qt"), body = el("tbody");
+      for (var j = 0; j < q.lines.length; j++) {
+        var tr = el("tr"), td = el("td");
+        td.appendChild(el("span", null, q.lines[j].name));
+        td.appendChild(el("small", null, q.lines[j].detail));
+        tr.appendChild(td);
+        tr.appendChild(el("td", "amt", money(q.lines[j].amount)));
+        body.appendChild(tr);
+      }
+      var tot = el("tr", "tot");
+      tot.appendChild(el("td", null, "Total"));
+      tot.appendChild(el("td", "amt", money(q.total)));
+      body.appendChild(tot);
+      t.appendChild(body);
+      out.appendChild(t);
+      out.appendChild(el("p", "qnote", "Hi " + name.split(" ")[0] + ",\n\nThanks for the chance to quote your property. The prices above cover everything listed, and this quote is good for 30 days. Reply to this email or give us a call to get on the schedule.\n\n[Your name]\n[Company name]"));
+    }, 700);
+  });
+})();
+</script>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

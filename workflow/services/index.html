@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services &middot; Workflow</title>
-<meta name="description" content="What Workflow offers, what each service costs, and the workshops and coaching available to businesses and groups.">
+<meta name="description" content="Workflow's services and prices, and the workshops available to businesses and groups.">
 <!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
      Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
+  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  header.wf .brand a{color:var(--ink);text-decoration:none}
+  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
+    border-radius:4px;margin-right:.32em;vertical-align:.06em}
+  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
+  header.wf .meta{margin:0 0 .15rem}
+  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
+  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
   nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
   nav.site a.navbtn:hover{background:#163a31;color:#fff}
   nav.site a.navbtn[aria-current="page"]{color:#fff}
@@ -50,14 +61,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <h1>Services</h1>
-    <p class="role">Hand the busywork to AI, and get your week back.</p>
-    <p class="meta sans">
-      <span>Caolan McArthur</span>
-      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
-    </p>
+<header class="wf">
+  <div class="wrap brandrow">
+    <div>
+      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
+      <p class="brand"><a href="/workflow/">Workflow</a></p>
+      <p class="role">Automate your busywork and get your week back.</p>
+    </div>
+    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </header>
 
@@ -67,131 +78,68 @@
       <li><a href="/workflow/">Home</a></li>
       <li><a aria-current="page" href="/workflow/services/">Services</a></li>
       <li><a href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="main">
 <div class="wrap">
-
-  <section id="intro">
-    <p class="lede">Six services, each with a set price. Every project starts with the task taking
-      the most of your time and ends with help you run yourself, plus a written guide to keep by
-      the computer.</p>
-    <p>The first 20-minute conversation is free. After that, you get a written price before any
-      work starts.</p>
-  </section>
+<h1 class="ptitle">Services</h1>
 
   <section id="services">
-    <h2>Services and prices</h2>
-
     <div class="svc" id="setup">
       <h3>AI setup for one task</h3>
-      <p>You pick the task that eats the biggest share of your week, and an AI tool is set up to take the
-        first pass at it. The setup happens at your desk, with you, on accounts in your name.</p>
-      <p><span class="k">What you get</span>A half-day session, the tool set up and tried on your
-        own work, and a written guide you can follow on your own.</p>
-      <p><span class="k">A typical example</span>A tutoring service answers the same parent
-        questions every week. One answer sheet gets written together with the owner, and the AI
-        tool drafts each new reply from it. The owner reads, tweaks and sends every one.</p>
-      <p><span class="k">Cost</span><span class="price">$400</span></p>
+      <p>Pick the task that eats the most of your week. An AI tool is set up to take the first pass
+        at it, on accounts in your name, with a written guide to keep.</p>
+      <p class="ex">For example: a restaurant gets a draft reply for every reservation or catering
+        inquiry, and the manager reads it and sends it.</p>
+      <p><span class="k">Cost</span><span class="price">$295</span></p>
     </div>
 
     <div class="svc" id="agent">
       <h3>Custom AI agent</h3>
-      <p>An agent is an AI helper that works through several steps in a row, then stops and waits
-        for your okay before anything goes out. Each agent is built around a single job and tested
-        with you on your own examples before it goes to work.</p>
-      <p><span class="k">What you get</span>The agent, set up on accounts in your name and tested
-        on examples you've approved, plus a written guide for running it, checking its work and
-        switching it off.</p>
-      <p><span class="k">A typical example</span>A lawn care business gets quote requests from a
-        web form. The agent adds each one to a spreadsheet, the spreadsheet does the math from
-        your rates, and the agent drafts the quote email around it. You read each one and press
-        send.</p>
-      <p><span class="k">Cost</span><span class="price">$1,500</span></p>
+      <p>An agent is an AI helper that works through several steps in a row, then waits for your
+        okay before anything goes out. Each one is built for a single job and tested on your own
+        examples.</p>
+      <p class="ex">For example: a lawn care company's agent logs each quote request, prices it from
+        the company's rates, and drafts the quote email for the owner to send.</p>
+      <p><span class="k">Cost</span><span class="price">$495</span></p>
     </div>
 
     <div class="svc" id="app">
-      <h3>Small custom app or tool</h3>
-      <p>Some tasks need a tool of their own: a single web page or spreadsheet built around the
-        way you already work.</p>
-      <p><span class="k">What you get</span>The tool, built and tested with you, set up where you
-        and your staff can reach it, and a short guide. It's yours to keep.</p>
-      <p><span class="k">A typical example</span>A food co-op's buyer gets a sheet that turns last
-        month's sales into suggested order amounts, and makes the final call on each one.</p>
-      <p><span class="k">Cost</span><span class="price">$1,200</span></p>
+      <h3>Simple custom app or tool</h3>
+      <p>A simple web page or spreadsheet built around the way your business already runs, set up
+        where you and your crew can reach it.</p>
+      <p class="ex">For example: a cleaning company gets a one-page schedule board showing which crew
+        is at which house, and when.</p>
+      <p><span class="k">Cost</span><span class="price">$495</span></p>
     </div>
 
     <div class="svc" id="coaching">
-      <h3>Coaching</h3>
-      <p>Coaching teaches owners and staff to run AI help themselves, one-on-one or in small
-        groups. You practice on your real work, at your pace, until you can carry on alone.</p>
-      <p><span class="k">What you get</span>Sessions in person or online, short notes after
-        each one, and a few things to try before next time.</p>
-      <p><span class="k">A typical example</span>A nonprofit director spends two hours learning to
-        draft grant paragraphs from their own program facts, then checks each draft against the
-        funder's guidelines.</p>
-      <p><span class="k">Cost</span><span class="price">$175 per hour</span>. A first project
-        typically takes two hours, so $350.</p>
+      <h3>Coaching for individuals or teams</h3>
+      <p>Hands-on sessions for you or your staff, in person or online. Practice on your real work
+        until your team can run it on its own.</p>
+      <p class="ex">For example: a shop manager learns to turn weekly sales numbers into a reorder
+        list in one session.</p>
+      <p><span class="k">Cost</span><span class="price">$150 per hour</span></p>
     </div>
 
     <div class="svc" id="workshop">
       <h3>Private team workshop</h3>
-      <p>A hands-on session for your staff, board or volunteers, shaped around the work your team
-        does every day. Choose one of the eight workshops below, or ask for one built around your
-        team.</p>
-      <p><span class="k">What you get</span>Planning with you beforehand, the session itself,
-        practice on made-up examples, handouts, and a short follow-up list for each person.</p>
-      <p><span class="k">A typical example</span>A community arts venue books a workshop for
-        staff and volunteers on writing event listings and posts in the venue's own voice.</p>
-      <p><span class="k">Cost</span><span class="price">$2,000</span></p>
+      <p>A hands-on session for your staff, built around the work your team does every day. Choose
+        one of the workshops below, or ask for one built around your team.</p>
+      <p class="ex">For example: a landscaping company's office staff learn to answer quote requests
+        faster before the spring rush.</p>
+      <p><span class="k">Cost</span><span class="price">$795</span></p>
     </div>
-
-    <div class="svc" id="support">
-      <h3>Monthly support</h3>
-      <p>Monthly support keeps your setup running through the changes every business sees: a new
-        menu, new staff, a tool that updates itself.</p>
-      <p><span class="k">What you get</span>A monthly check-in, small fixes and adjustments, help
-        when something stops working, and updates to your guides.</p>
-      <p><span class="k">A typical example</span>A short-term rental owner gets guest message
-        templates refreshed for the new season, and a quick look at what's working.</p>
-      <p><span class="k">Cost</span><span class="price">$250 per month</span>, ongoing.</p>
-    </div>
-
-    <p><a class="cta" href="/workflow/estimate/">Get an instant estimate</a></p>
-  </section>
-
-  <section id="data">
-    <h2>Your information, your call</h2>
-    <ul class="facts">
-      <li>You decide what goes into an AI tool, if anything. Nothing goes in until you've seen
-        the tool and said yes.</li>
-      <li>Accounts are set up in your name. If we ever stop working together, everything stays
-        with you.</li>
-      <li>Some things never go in: health records, card numbers and passwords.</li>
-      <li>AI makes mistakes. So every setup has a step where a person checks the work before it
-        goes out.</li>
-    </ul>
-  </section>
-
-  <section id="how">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>Start with a conversation.</strong>Twenty minutes, free, by phone, by video call or in person. You describe how the task gets done now and how much of your week it takes.</li>
-      <li><strong>Set it up together.</strong>Everything runs on accounts in your name. You
-        see every step, and nothing goes into a tool until you've said yes.</li>
-      <li><strong>Run it yourself.</strong>You run the task on your own for the first time with
-        help right beside you, and keep the written guide for every time after.</li>
-    </ol>
   </section>
 
   <section id="workshops">
-    <h2>Workshops and coaching</h2>
+    <h2>Workshops</h2>
     <p>Every workshop is hands-on, with practice on made-up examples, so nobody brings real
-      customer information. The workshops teach habits, like what to leave out and how to check a
-      draft, that still work after a tool changes its menus.</p>
+      customer information. The habits it teaches, like what to leave out and how to check a draft,
+      still work after a tool changes its menus.</p>
     <ul class="cards two">
       <li>
         <h3>AI Fluency (AI 101)</h3>
@@ -207,9 +155,9 @@
       </li>
       <li>
         <h3>Writing in Your Own Voice with AI</h3>
-        <p>Turning rough notes into newsletters, posts and product descriptions that still sound
-          like you. You build a short "how we write" page for your business and practice editing
-          AI drafts until they read like your own writing.</p>
+        <p>Turning rough notes into customer emails, posts and service descriptions that still
+          sound like your business. You build a short "how we write" page and practice editing AI
+          drafts until they read like your own writing.</p>
       </li>
       <li>
         <h3>Getting Found Online</h3>
@@ -224,28 +172,21 @@
           numbers.</p>
       </li>
       <li>
-        <h3>Keeping Customer Information Safe with AI</h3>
-        <p>Three habits for using AI without putting private details at risk: what to leave out,
-          how to take names out of a message before pasting it in, and which settings to check in
-          the tools you use.</p>
-      </li>
-      <li>
         <h3>Answering Customers Faster</h3>
         <p>Saved replies, an answer sheet for common questions, and booking pages that do some of
           the back-and-forth for you. You leave with a few replies ready to use in your own
           voice.</p>
       </li>
       <li>
-        <h3>Training Staff with Written Guides</h3>
-        <p>Getting what's in the owner's head onto paper. You talk through a task, AI helps shape
-          it into a step-by-step guide, and you practice testing the guide with someone new.</p>
+        <h3>Training Staff with SOPs and Written Guides</h3>
+        <p>Getting what's in the owner's head onto paper as SOPs (standard operating procedures)
+          that new staff can follow. Talk through a task, and AI shapes it into a step-by-step SOP.
+          A video of someone doing the work can be turned into a written SOP automatically. You
+          practice testing each SOP with someone new.</p>
       </li>
     </ul>
-    <p><strong>Coaching.</strong> To learn at your own pace, book one-on-one or small-group
-      sessions, in person or online, working through your own tasks one at a time.</p>
-    <p>A workshop can be booked for your business, your staff or a community group. Describe what
-      you have in mind on the estimate form.</p>
-    <p><a class="cta quiet" href="/workflow/estimate/">Book through the estimate form</a></p>
+    <p>A workshop can be booked for your business, your staff or a community group.</p>
+    <p><a class="cta quiet" href="/workflow/estimate/">Book online</a></p>
   </section>
 
   <section id="scholarships">
@@ -261,7 +202,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Workflow is the AI service of <a href="/">Caolan McArthur</a> &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </footer>
 

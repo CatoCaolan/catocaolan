@@ -11,6 +11,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
+  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  header.wf .brand a{color:var(--ink);text-decoration:none}
+  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
+    border-radius:4px;margin-right:.32em;vertical-align:.06em}
+  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
+  header.wf .meta{margin:0 0 .15rem}
+  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
+  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
   nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
   nav.site a.navbtn:hover{background:#163a31;color:#fff}
   nav.site a.navbtn[aria-current="page"]{color:#fff}
@@ -102,14 +113,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <h1>Instant estimate</h1>
-    <p class="role">Hand the busywork to AI, and get your week back.</p>
-    <p class="meta sans">
-      <span>Caolan McArthur</span>
-      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
-    </p>
+<header class="wf">
+  <div class="wrap brandrow">
+    <div>
+      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
+      <p class="brand"><a href="/workflow/">Workflow</a></p>
+      <p class="role">Automate your busywork and get your week back.</p>
+    </div>
+    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </header>
 
@@ -119,13 +130,14 @@
       <li><a href="/workflow/">Home</a></li>
       <li><a href="/workflow/services/">Services</a></li>
       <li><a href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" aria-current="page" href="/workflow/estimate/">Get an instant estimate</a></li>
+      <li><a class="navbtn" aria-current="page" href="/workflow/estimate/">Get an Instant Estimate</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="main">
 <div class="wrap">
+<h1 class="ptitle">Instant estimate</h1>
 
   <section id="form-section">
     <p class="lede">Answer a few questions about your business and the task you want help with.
@@ -139,15 +151,15 @@
         <legend>1. Your business</legend>
         <span class="hint" id="cat-hint">What kind of business or group? Pick any that fit.</span>
         <div class="opts two" role="group" aria-describedby="cat-hint">
-          <label class="opt"><input type="checkbox" name="cat" value="retail"><span>Retail shop</span></label>
-          <label class="opt"><input type="checkbox" name="cat" value="coop"><span>Food co-op or grocery</span></label>
-          <label class="opt"><input type="checkbox" name="cat" value="food"><span>Restaurant or cafe</span></label>
-          <label class="opt"><input type="checkbox" name="cat" value="appt"><span>Appointment practice (massage, salon, tutoring)</span></label>
-          <label class="opt"><input type="checkbox" name="cat" value="trades"><span>Trades and home services (lawn care, repairs)</span></label>
-          <label class="opt"><input type="checkbox" name="cat" value="rental"><span>Landlord or short-term rental</span></label>
-          <label class="opt"><input type="checkbox" name="cat" value="nonprofit"><span>Nonprofit or community group</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="food"><span>Restaurant, cafe or catering</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="lawn"><span>Lawn care or landscaping</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="clean"><span>Cleaning company</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="trades"><span>Contractor or trades</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="retail"><span>Shop or retail store</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="appt"><span>Salon, spa or appointment business</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="rental"><span>Property management or rentals</span></label>
           <label class="opt"><input type="checkbox" name="cat" value="office"><span>Professional office (law, accounting)</span></label>
-          <label class="opt"><input type="checkbox" name="cat" value="arts"><span>Arts, entertainment or venue</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="nonprofit"><span>Nonprofit or community group</span></label>
           <label class="opt"><input type="checkbox" name="cat" value="other"><span>Something else</span></label>
         </div>
 
@@ -166,17 +178,15 @@
         <span class="hint" id="svc-hint">Pick at least one. Not sure? Pick the first.</span>
         <div class="opts" role="group" aria-describedby="svc-hint">
           <label class="opt"><input type="checkbox" name="svc" value="setup"><span><strong>AI setup for one task</strong>
-            <small>An AI tool set up with you for one job, like replies or a newsletter.</small></span></label>
+            <small>An AI tool set up with you for one job, like customer replies or quotes. $295</small></span></label>
           <label class="opt"><input type="checkbox" name="svc" value="agent"><span><strong>Custom AI agent</strong>
-            <small>An AI helper that runs a few steps in order and pauses for your approval.</small></span></label>
-          <label class="opt"><input type="checkbox" name="svc" value="app"><span><strong>A small custom app or tool</strong>
-            <small>A simple page or spreadsheet of your own, built around how you already work.</small></span></label>
-          <label class="opt"><input type="checkbox" name="svc" value="coaching"><span><strong>Coaching</strong>
-            <small>Learn to do it yourself, one-on-one or in a small group, on your real work.</small></span></label>
+            <small>An AI helper that runs a few steps in order and waits for your okay. $495</small></span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="app"><span><strong>Simple custom app or tool</strong>
+            <small>A simple page or spreadsheet of your own, built around how your business runs. $495</small></span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="coaching"><span><strong>Coaching for individuals or teams</strong>
+            <small>Hands-on sessions for you or your staff, on your real work. $150 per hour</small></span></label>
           <label class="opt"><input type="checkbox" name="svc" value="workshop"><span><strong>Private team workshop</strong>
-            <small>Hands-on training for your team, board or volunteers.</small></span></label>
-          <label class="opt"><input type="checkbox" name="svc" value="support"><span><strong>Monthly support</strong>
-            <small>A monthly check-in so your setup keeps up with changes in your business.</small></span></label>
+            <small>A hands-on session for your whole team. $795</small></span></label>
         </div>
       </fieldset>
 
@@ -202,8 +212,7 @@
     <p id="res-note"></p>
     <ul class="est" id="res-list"></ul>
     <p class="total"><span>Estimated total for a first project</span><span id="res-total"></span></p>
-    <p id="res-monthly"></p>
-    <p>This is an estimate. I'll confirm the price in writing after we talk.</p>
+    <p>This is an estimate. The final price is confirmed in writing after the call.</p>
     <p>Nonprofit or community group? <a href="mailto:cato@catocaolan.com?subject=Workflow%20sliding-scale%20pricing">Get in touch</a>
       about sliding-scale pricing.</p>
     <button type="button" id="to-schedule" class="cta">Schedule your free 20-minute consultation</button>
@@ -243,7 +252,7 @@
       <p id="sched-status" class="status" role="status" aria-live="polite"></p>
     </form>
     <div id="done" class="done" tabindex="-1" hidden>
-      <p style="margin:0 0 .5rem;color:var(--ink)">Your email app should open with your request filled in. Send it, and I'll confirm the time by email.</p>
+      <p style="margin:0 0 .5rem;color:var(--ink)">Your email app should open with your request filled in. Send it, and the time will be confirmed by email.</p>
       <p class="asof" style="margin:0">If nothing opened, <a id="mail-again" href="mailto:cato@catocaolan.com">try this link</a>
         or write to cato@catocaolan.com directly.</p>
     </div>
@@ -259,45 +268,42 @@
 
   // Prices, exactly as the owner set them. Single numbers, no ranges.
   var SERVICES = {
-    setup:    { name: "AI setup for one task", price: 400, text: "$400",
-                detail: "Half-day session plus a written guide" },
-    agent:    { name: "Custom AI agent", price: 1500, text: "$1,500",
-                detail: "Designed, built and tested, with a guide" },
-    app:      { name: "Small custom app or tool", price: 1200, text: "$1,200",
-                detail: "Built and tested with you, with a guide" },
-    coaching: { name: "Coaching, 2 hours", price: 350, text: "$350",
-                detail: "$175 per hour; two hours is typical for a first project" },
-    workshop: { name: "Private team workshop", price: 2000, text: "$2,000",
-                detail: "Planning, the session, handouts and follow-up" },
-    support:  { name: "Monthly support", monthly: 250, text: "$250 per month",
-                detail: "Ongoing, separate from the one-time total" }
+    setup:    { name: "AI setup for one task", price: 295, text: "$295",
+                detail: "Set up with you, plus a written guide" },
+    agent:    { name: "Custom AI agent", price: 495, text: "$495",
+                detail: "Built and tested on your own examples" },
+    app:      { name: "Simple custom app or tool", price: 495, text: "$495",
+                detail: "Built and tested with you" },
+    coaching: { name: "Coaching, 1 hour", price: 150, text: "$150",
+                detail: "$150 per hour" },
+    workshop: { name: "Private team workshop", price: 795, text: "$795",
+                detail: "A hands-on session for your team" }
   };
-  var ORDER = ["setup", "agent", "app", "coaching", "workshop", "support"];
+  var ORDER = ["setup", "agent", "app", "coaching", "workshop"];
   var INTEREST_LABELS = {
-    setup: "AI setup for one task", agent: "Custom AI agent", app: "A small custom app or tool",
-    coaching: "Coaching", workshop: "Private team workshop", support: "Monthly support"
+    setup: "AI setup for one task", agent: "Custom AI agent", app: "Simple custom app or tool",
+    coaching: "Coaching for individuals or teams", workshop: "Private team workshop"
   };
 
   var CATS = {
-    retail:    { label: "Retail shop", ex: "product descriptions and the weekly email" },
-    coop:      { label: "Food co-op or grocery", ex: "member newsletters and the reorder sheet" },
-    food:      { label: "Restaurant or cafe", ex: "specials posts, menu updates and staff checklists" },
-    appt:      { label: "Appointment practice", ex: "booking replies and appointment reminders" },
-    trades:    { label: "Trades and home services", ex: "quotes, scheduling messages and follow-ups" },
-    rental:    { label: "Landlord or short-term rental", ex: "guest messages and a house guide" },
-    nonprofit: { label: "Nonprofit or community group", ex: "grant drafts, funder reports and volunteer emails" },
+    food:      { label: "Restaurant, cafe or catering", ex: "reservation and catering replies, specials posts and kitchen SOPs" },
+    lawn:      { label: "Lawn care or landscaping", ex: "quotes, crew schedules and customer follow-ups" },
+    clean:     { label: "Cleaning company", ex: "booking replies, crew schedules and reminders" },
+    trades:    { label: "Contractor or trades", ex: "quotes, work orders and invoices" },
+    retail:    { label: "Shop or retail store", ex: "product descriptions, customer emails and the reorder sheet" },
+    appt:      { label: "Salon, spa or appointment business", ex: "booking replies and appointment reminders" },
+    rental:    { label: "Property management or rentals", ex: "tenant and guest messages and a house guide" },
     office:    { label: "Professional office", ex: "routine letters and meeting notes" },
-    arts:      { label: "Arts, entertainment or venue", ex: "event listings, posts and volunteer schedules" },
+    nonprofit: { label: "Nonprofit or community group", ex: "grant drafts, funder reports and volunteer emails" },
     other:     { label: "Something else", ex: "" }
   };
 
   var WHY = {
-    setup:    "One half-day session gets one task running, like {ex}, with a written guide you keep.",
+    setup:    "One task set up and running, like {ex}, with a written guide you keep.",
     agent:    "An agent handles the routine steps of {ex} and holds each result for your okay before it goes out.",
-    app:      "A small tool built around how you already work, for things like {ex}.",
-    coaching: "Two hours of practice on your own work, such as {ex}, so you can carry on yourself.",
-    workshop: "Your whole team practices together, with examples like {ex}.",
-    support:  "A check-in each month keeps the setup for {ex} up to date as your business changes."
+    app:      "A simple tool built around how your business runs, for things like {ex}.",
+    coaching: "An hour of hands-on practice on your own work, such as {ex}. Book more hours as needed.",
+    workshop: "Your whole team practices together, with examples like {ex}."
   };
 
   // Placeholder availability (see the HTML comment above the calendar).
@@ -336,27 +342,19 @@
   }
 
   function estimate(cats, svcs) {
-    var picks = [], note = "";
+    var picks = [];
     for (var i = 0; i < ORDER.length; i++) {
       if (svcs.indexOf(ORDER[i]) >= 0) { picks.push(ORDER[i]); }
     }
-    var oneTime = 0;
-    for (var j = 0; j < picks.length; j++) { if (!SERVICES[picks[j]].monthly) { oneTime++; } }
-    if (!oneTime) {
-      // Nothing that maps to a first project: start with one task.
-      picks.unshift("setup");
-      note = picks.length > 1
-        ? "Monthly support starts once something is set up, so a first task is included here."
-        : "A first project starts with one task, so the estimate begins there.";
-    }
-    var ex = exampleFor(cats), lines = [], total = 0, monthly = 0;
+    if (!picks.length) { picks.push("setup"); } // validate() requires one; this is a safety net
+    var ex = exampleFor(cats), lines = [], total = 0;
     for (var k = 0; k < picks.length; k++) {
       var s = SERVICES[picks[k]];
       lines.push({ key: picks[k], name: s.name, text: s.text, detail: s.detail,
-                   monthly: !!s.monthly, why: WHY[picks[k]].replace("{ex}", ex) });
-      if (s.monthly) { monthly += s.monthly; } else { total += s.price; }
+                   why: WHY[picks[k]].replace("{ex}", ex) });
+      total += s.price;
     }
-    return { lines: lines, total: total, monthly: monthly, note: note };
+    return { lines: lines, total: total, note: "" };
   }
 
   function gather() {
@@ -410,9 +408,6 @@
     note.textContent = est.note;
     note.hidden = !est.note;
     document.getElementById("res-total").textContent = money(est.total);
-    var m = document.getElementById("res-monthly");
-    m.textContent = est.monthly ? "Ongoing: Monthly support, " + money(est.monthly) + " per month. Not included in the total above." : "";
-    m.hidden = !est.monthly;
     result.hidden = false;
   }
 
@@ -445,7 +440,7 @@
     ul.innerHTML = "";
     var rows = [["Name", d.name], ["Business", d.business], ["Town", d.town], ["Reach you at", d.reach],
                 ["Business type", catLabels(d.cats).join(", ")], ["Interested in", svcLabels(d.svcs).join(", ")],
-                ["Estimate", money(current.est.total) + (current.est.monthly ? " plus " + money(current.est.monthly) + " per month" : "")]];
+                ["Estimate", money(current.est.total)]];
     for (var i = 0; i < rows.length; i++) {
       if (!rows[i][1]) { continue; }
       var li = el("li");
@@ -506,17 +501,17 @@
       "Name: " + d.name,
       "Business: " + d.business,
       "Town: " + d.town,
-      "Reach me at: " + d.reach,
+      "Reach at: " + d.reach,
       "Business type: " + catLabels(d.cats).join(", "),
       "Interested in: " + svcLabels(d.svcs).join(", "),
       "",
-      "What task takes the most of my week, and how I do it now:",
+      "The task that takes the most time each week, and how it's done now:",
       d.q1,
       "",
       "What \"done\" would look like:",
       d.q2 || "(left blank)",
       "",
-      "Tools I already use:",
+      "Tools already in use:",
       d.q3 || "(left blank)",
       "",
       "Estimate from the website:"
@@ -525,8 +520,7 @@
       lines.push("- " + est.lines[i].name + ": " + est.lines[i].text);
     }
     lines.push("Estimated total for a first project: " + money(est.total));
-    if (est.monthly) { lines.push("Ongoing: Monthly support, " + money(est.monthly) + " per month"); }
-    lines.push("(An estimate. Price to be confirmed in writing after we talk.)");
+    lines.push("(An estimate. The final price is confirmed in writing after the call.)");
     return lines.join("\n");
   }
 
@@ -564,7 +558,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Workflow is the AI service of <a href="/">Caolan McArthur</a> &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </footer>
 

@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workflow</title>
-<meta name="description" content="Workflow sets up AI tools, agents and coaching for small businesses, co-ops and nonprofits, in person or online.">
+<meta name="description" content="Workflow sets up AI tools, agents, simple apps and coaching for growing small businesses, in person or online.">
 <!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
      Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
+  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  header.wf .brand a{color:var(--ink);text-decoration:none}
+  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
+    border-radius:4px;margin-right:.32em;vertical-align:.06em}
+  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
+  header.wf .meta{margin:0 0 .15rem}
+  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
+  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
   nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
   nav.site a.navbtn:hover{background:#163a31;color:#fff}
   nav.site a.navbtn[aria-current="page"]{color:#fff}
@@ -50,14 +61,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <h1>Workflow</h1>
-    <p class="role">Hand the busywork to AI, and get your week back.</p>
-    <p class="meta sans">
-      <span>Caolan McArthur</span>
-      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
-    </p>
+<header class="wf">
+  <div class="wrap brandrow">
+    <div>
+      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
+      <h1 class="brand"><a href="/workflow/">Workflow</a></h1>
+      <p class="role">Automate your busywork and get your week back.</p>
+    </div>
+    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </header>
 
@@ -67,7 +78,7 @@
       <li><a aria-current="page" href="/workflow/">Home</a></li>
       <li><a href="/workflow/services/">Services</a></li>
       <li><a href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
     </ul>
   </div>
 </nav>
@@ -76,84 +87,46 @@
 <div class="wrap">
 
   <section id="offer">
-    <p class="lede">Small businesses, co-ops and nonprofits can hand their busywork to AI. Workflow sets it up with you, in person or online, and stays until you're comfortable running it on your own.</p>
-    <p>The help comes in four forms: one AI tool set up for one task, a custom agent, a small app
-      of your own, or coaching so you can do it yourself. Agents are AI helpers that handle a
-      short chain of steps, then stop for your okay. No AI experience needed.</p>
-    <p><a class="cta" href="/workflow/estimate/">Get an instant estimate</a>
-      <a class="cta quiet" href="/workflow/services/">See the services</a></p>
+    <p class="lede">There are many different AI solutions for the problems that slow a growing
+      business: the phone calls, the quotes, the scheduling, the paperwork. Workflow finds the right
+      ones for your business and sets them up with you, in person or online, from ready-made AI
+      setups and custom agents to simple custom apps, coaching and team workshops. No AI experience
+      needed.</p>
+    <p><a class="cta quiet" href="/workflow/services/">See the services</a></p>
   </section>
 
   <section id="roadblocks">
     <h2>Common roadblocks</h2>
-    <p>Here are nine common snags in a small business, each with the fix that gets built for it
-      and a made-up example of how it plays out.</p>
     <ul class="cards two">
       <li>
-        <h3>The same questions, over and over</h3>
-        <p><span class="k">The fix</span>One answer sheet with your best replies, in your words,
-          plus an AI tool that drafts a reply from it each time you paste in a question.</p>
-        <p><span class="k">Picture this</span>A yarn shop gets asked about class times and shipping
-          every day. With an answer sheet in place, a draft reply is ready in seconds, and the owner
-          reads it before it goes.</p>
+        <h3>The phone never stops</h3>
+        <p>An answer sheet in your words, and AI that drafts a reply to every routine question.</p>
+        <p class="ex">A restaurant answers catering questions in seconds.</p>
       </li>
       <li>
-        <h3>Booking back-and-forth and no-shows</h3>
-        <p><span class="k">The fix</span>A booking page clients can use on their own, with
-          reminders written in your voice.</p>
-        <p><span class="k">Picture this</span>A massage practice lets clients pick an open slot
-          online. A reminder goes out the day before, with a kind, clear note on how to
-          reschedule.</p>
+        <h3>Quotes eat your evenings</h3>
+        <p>Pick the services, and the quote is priced and written for you to check and send.</p>
+        <p class="ex">A lawn care owner sends spring quotes from the truck.</p>
       </li>
       <li>
-        <h3>Writing that never gets done</h3>
-        <p><span class="k">The fix</span>An AI setup that turns your rough notes into a first
-          draft that sounds like you. Newsletters, posts, product descriptions.</p>
-        <p><span class="k">Picture this</span>A food co-op jots five bullet points on Monday and has
-          a member newsletter draft by lunch, ready for a staff member to check and send.</p>
+        <h3>Scheduling and no-shows</h3>
+        <p>Customers book open times on their own, and reminders go out automatically.</p>
+        <p class="ex">A cleaning company stops losing mornings to missed visits.</p>
       </li>
       <li>
-        <h3>Forms and paperwork rewritten every time</h3>
-        <p><span class="k">The fix</span>One template for each form you keep redoing, with AI
-          filling in the routine parts.</p>
-        <p><span class="k">Picture this</span>A lawn care business stops starting quotes from a
-          blank page. A spreadsheet built with AI help works out the price, and the quote letter is
-          already written.</p>
+        <h3>Training every new hire by hand</h3>
+        <p>Walk through a job once, and AI turns it into a written SOP for every new hire.</p>
+        <p class="ex">A new line cook closes the kitchen right on night one.</p>
       </li>
       <li>
-        <h3>Meeting notes that never become actions</h3>
-        <p><span class="k">The fix</span>A two-step routine: paste in the notes, get back a
-          short list of who's doing what, by when.</p>
-        <p><span class="k">Picture this</span>A nonprofit board's secretary turns an hour of notes
-          into a tidy action list, checks it, and sends it the same evening.</p>
+        <h3>Paperwork that piles up</h3>
+        <p>Templates for work orders, invoices and follow-ups, with the routine parts filled in.</p>
+        <p class="ex">A contractor's job notes become an invoice the same day.</p>
       </li>
       <li>
-        <h3>Instructions that live only in your head</h3>
-        <p><span class="k">The fix</span>Step-by-step how-to guides for your staff. You talk
-          through the task, and AI turns it into a guide you approve.</p>
-        <p><span class="k">Picture this</span>A cafe owner talks through closing up for ten minutes.
-          New staff get a one-page checklist they can follow on their first night.</p>
-      </li>
-      <li>
-        <h3>Grant writing and funder reports</h3>
-        <p><span class="k">The fix</span>A grant kit: your program facts in one file, and an
-          AI setup that drafts paragraphs from it for you to edit.</p>
-        <p><span class="k">Picture this</span>A community group starts its annual funder report
-          from last year's facts, and a spreadsheet built with AI help totals the numbers.</p>
-      </li>
-      <li>
-        <h3>Hard to find online</h3>
-        <p><span class="k">The fix</span>Up-to-date listings, a one-page website if you need one,
-          and ready-to-edit replies for reviews.</p>
-        <p><span class="k">Picture this</span>A diner's hours are wrong on its map listing. One
-          afternoon fixes the listing, adds a page with the menu, and sets up kind replies to reviews.</p>
-      </li>
-      <li>
-        <h3>Ordering and inventory guesswork</h3>
-        <p><span class="k">The fix</span>An ordering spreadsheet built around how you already
-          order, or a small custom tool if a spreadsheet won't do.</p>
-        <p><span class="k">Picture this</span>A general store's reorder sheet, built with AI help,
-          suggests amounts from last month's sales. The owner makes the call.</p>
+        <h3>Ordering by guesswork</h3>
+        <p>A simple ordering tool that suggests amounts from last month's sales.</p>
+        <p class="ex">A busy shop reorders in minutes, and the owner makes the call.</p>
       </li>
     </ul>
   </section>
@@ -161,7 +134,7 @@
   <section id="start">
     <h2>Start here</h2>
     <div class="bigcta">
-      <a class="cta" href="/workflow/estimate/">Get an instant estimate</a>
+      <a class="cta" href="/workflow/estimate/">Get an Instant Estimate</a>
       <p class="asof">Takes about a minute. Suggested services and prices appear right away, and
         you can book a free 20-minute call from there.</p>
     </div>
@@ -172,7 +145,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Workflow is the AI service of <a href="/">Caolan McArthur</a> &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
   </div>
 </footer>
 
