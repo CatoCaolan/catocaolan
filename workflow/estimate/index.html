@@ -125,9 +125,9 @@
 <div class="wrap">
 
   <section id="form-section">
-    <p class="lede">Tell me a little about your business and what you'd like help with. You'll see
-      suggested services and an estimate right here, and you can pick a time for a free 20-minute
-      call.</p>
+    <p class="lede">Answer a few questions about your business and the task you want help with.
+      An estimate and suggested services appear on this page, and you can then pick a time for a
+      free 20-minute call.</p>
     <p class="asof">Takes about a minute. Only the first question and your contact details are
       needed.</p>
 
@@ -163,22 +163,22 @@
         <span class="hint" id="svc-hint">Pick at least one. Not sure? Pick the first.</span>
         <div class="opts" role="group" aria-describedby="svc-hint">
           <label class="opt"><input type="checkbox" name="svc" value="setup"><span><strong>AI setup for one task</strong>
-            <small>We pick one job, like replies or a newsletter, and I set up an AI tool for it with you.</small></span></label>
+            <small>An AI tool set up with you for one job, like replies or a newsletter.</small></span></label>
           <label class="opt"><input type="checkbox" name="svc" value="agent"><span><strong>Custom AI agent</strong>
-            <small>An AI helper that does a few steps in a row, then waits for your okay.</small></span></label>
+            <small>An AI helper that runs a few steps in order and pauses for your approval.</small></span></label>
           <label class="opt"><input type="checkbox" name="svc" value="app"><span><strong>A small custom app or tool</strong>
             <small>A simple page or spreadsheet of your own, built around how you already work.</small></span></label>
           <label class="opt"><input type="checkbox" name="svc" value="coaching"><span><strong>Coaching</strong>
             <small>Learn to do it yourself, one-on-one or in a small group, on your real work.</small></span></label>
           <label class="opt"><input type="checkbox" name="svc" value="workshop"><span><strong>Private team workshop</strong>
-            <small>A hands-on session for your staff, board or volunteers.</small></span></label>
+            <small>Hands-on training for your team, board or volunteers.</small></span></label>
           <label class="opt"><input type="checkbox" name="svc" value="support"><span><strong>Monthly support</strong>
-            <small>A monthly check-in to keep what we built working as things change.</small></span></label>
+            <small>A monthly check-in so your setup keeps up with changes in your business.</small></span></label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>3. Tell me about it</legend>
+        <legend>3. The task</legend>
         <label for="f-q1">What task takes the most of your week, and how do you do it now?</label>
         <textarea id="f-q1" name="q1" rows="4" maxlength="600" required></textarea>
         <label for="f-q2">What would "done" look like for you? <span class="hint" style="display:inline">(optional)</span></label>
@@ -190,8 +190,8 @@
       <button type="submit" class="cta">See my estimate</button>
       <p id="est-status" class="status" role="status" aria-live="polite"></p>
     </form>
-    <p class="asof">Your answers go only to my email, and only when you send it. Nothing is stored
-      on this site. Please leave out health details, card numbers and passwords.</p>
+    <p class="asof">Your answers go only to cato@catocaolan.com, and only when you send them. Please leave
+      out health details, card numbers and passwords.</p>
   </section>
 
   <section id="result" class="panel" tabindex="-1" hidden>
@@ -208,7 +208,7 @@
 
   <section id="schedule" class="panel" tabindex="-1" hidden>
     <h2>Pick a time to talk</h2>
-    <p>Here's what you told me:</p>
+    <p>Here's what you entered:</p>
     <ul class="recap" id="recap"></ul>
 
     <form id="sched" class="cform" novalidate>
@@ -289,11 +289,11 @@
 
   var WHY = {
     setup:    "One half-day session gets one task running, like {ex}, with a written guide you keep.",
-    agent:    "An agent can take a few steps in a row on {ex}, then wait for your okay before anything goes out.",
+    agent:    "An agent handles the routine steps of {ex} and holds each result for your okay before it goes out.",
     app:      "A small tool built around how you already work, for things like {ex}.",
     coaching: "Two hours of practice on your own work, such as {ex}, so you can carry on yourself.",
-    workshop: "Gets your whole team on the same page, practicing with examples like {ex}.",
-    support:  "I check in each month and adjust what we built for {ex} as things change."
+    workshop: "Your whole team practices together, with examples like {ex}.",
+    support:  "A check-in each month keeps the setup for {ex} up to date as your business changes."
   };
 
   // Placeholder availability (see the HTML comment above the calendar).
@@ -342,8 +342,8 @@
       // Nothing that maps to a first project: start with one task.
       picks.unshift("setup");
       note = picks.length > 1
-        ? "Monthly support works best once something is set up, so I've added a first task to start with."
-        : "Most people start with one task, so that's my suggestion.";
+        ? "Monthly support starts once something is set up, so a first task is included here."
+        : "A first project starts with one task, so the estimate begins there.";
     }
     var ex = exampleFor(cats), lines = [], total = 0, monthly = 0;
     for (var k = 0; k < picks.length; k++) {
@@ -562,8 +562,6 @@
   <div class="wrap">
     <p>Workflow is the local AI service of <a href="/">Caolan McArthur</a> &middot;
       Hinsdale, New Hampshire &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-    <p class="fine">No trackers, no cookies, no analytics. Nothing on this site loads from anyone
-      else's server.</p>
   </div>
 </footer>
 
