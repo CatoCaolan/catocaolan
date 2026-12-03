@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact &middot; Workflow</title>
+<meta name="description" content="Tell Workflow about one task in your business and set up a free 20-minute conversation.">
+<!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
+     Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
+  .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
+    border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:2rem;
+    font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .steps strong{display:block;color:var(--ink);font-size:1.1rem}
+  .facts{padding-left:1.2rem;color:var(--soft)}
+  .facts li{margin-bottom:.45rem}
+  .cform{max-width:34rem;margin:0 0 1.2rem}
+  .cform label{display:block;font-weight:600;color:var(--ink);margin:1rem 0 .3rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .cform input:not([type=radio]),.cform textarea{width:100%;font:inherit;font-size:1.05rem;padding:.6rem .7rem;
+    border:1.5px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink)}
+  .cform input:focus-visible,.cform textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+  .cform fieldset{border:none;padding:0;margin:1.2rem 0 1.2rem}
+  .cform legend{font-weight:600;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .cform label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;margin:.5rem 1.2rem 0 0}
+  .cform button{border:none;cursor:pointer}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p class="role">AI help for the paperwork side of running a small business.</p>
+    <p class="meta sans">
+      <span>Caolan McArthur</span>
+      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
+    </p>
+  </div>
+</header>
+
+<nav class="site" aria-label="Workflow">
+  <div class="wrap">
+    <ul>
+      <li><a href="/workflow/">Home</a></li>
+      <li><a href="/workflow/what-i-create/">What I create</a></li>
+      <li><a href="/workflow/workshops/">Workshops</a></li>
+      <li><a href="/workflow/about/">About</a></li>
+      <li><a aria-current="page" href="/workflow/contact/">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+  <section id="form">
+    <p class="lede">Tell me about your business and the one task that takes the most of your week.
+      I will reply to set up a free 20-minute conversation.</p>
+    <form id="contact" class="cform" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-biz">Business or organization</label>
+      <input id="f-biz" name="business" autocomplete="organization">
+      <label for="f-town">Town</label>
+      <input id="f-town" name="town" autocomplete="address-level2">
+      <label for="f-reach">Email or phone</label>
+      <input id="f-reach" name="reach" autocomplete="email" required>
+      <label for="f-task">The task, in a sentence or two</label>
+      <textarea id="f-task" name="task" rows="5" required></textarea>
+      <fieldset>
+        <legend>For the first conversation</legend>
+        <label class="inline"><input type="radio" name="how" value="In person" checked> In person</label>
+        <label class="inline"><input type="radio" name="how" value="By phone"> By phone</label>
+        <label class="inline"><input type="radio" name="how" value="Either"> Either</label>
+      </fieldset>
+      <button type="submit" class="cta">Send</button>
+      <p id="f-status" class="asof" role="status"></p>
+    </form>
+    <p class="asof">Pressing Send opens your email app with your answers filled in, addressed to
+      cato@catocaolan.com. Nothing is stored on this site. Leave out health details, card numbers and
+      passwords.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>We talk.</strong>In a free 20-minute conversation, in person or by phone, I ask
+        how one task gets done now and the hours it takes each week.</li>
+      <li><strong>I set it up with you.</strong>We build the AI help together, at your desk, on
+        accounts in your name. You watch every step and approve every tool before any of your
+        information goes into it.</li>
+      <li><strong>You run it.</strong>I write you a one-page guide. Then you run each step yourself
+        while I watch, so you leave able to do the task without me.</li>
+    </ol>
+  </section>
+
+<script>
+document.getElementById("contact").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target, st = document.getElementById("f-status");
+  var need = ["name","reach","task"].filter(function(n){ return !f[n].value.trim(); });
+  if (need.length) { st.textContent = "Please fill in your name, how to reach you, and the task."; f[need[0]].focus(); return; }
+  var how = f.querySelector("input[name=how]:checked");
+  var body = [
+    "Name: " + f.name.value.trim(),
+    "Business: " + f.business.value.trim(),
+    "Town: " + f.town.value.trim(),
+    "Reach me at: " + f.reach.value.trim(),
+    "First conversation: " + (how ? how.value : ""),
+    "",
+    "The task:",
+    f.task.value.trim()
+  ].join("\n");
+  var subj = "Workflow: " + (f.business.value.trim() || f.name.value.trim());
+  window.location.href = "mailto:cato@catocaolan.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+  st.textContent = "Your email app should open with this filled in. If it does not, email cato@catocaolan.com directly.";
+});
+</script>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Workflow is the local AI service of <a href="/">Caolan McArthur</a> &middot;
+      Hinsdale, New Hampshire &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p class="fine">No trackers, no cookies, no analytics. Nothing on this site loads from anyone
+      else's server.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -19,6 +19,16 @@
   .steps strong{display:block;color:var(--ink);font-size:1.1rem}
   .facts{padding-left:1.2rem;color:var(--soft)}
   .facts li{margin-bottom:.45rem}
+  .cform{max-width:34rem;margin:0 0 1.2rem}
+  .cform label{display:block;font-weight:600;color:var(--ink);margin:1rem 0 .3rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .cform input:not([type=radio]),.cform textarea{width:100%;font:inherit;font-size:1.05rem;padding:.6rem .7rem;
+    border:1.5px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink)}
+  .cform input:focus-visible,.cform textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+  .cform fieldset{border:none;padding:0;margin:1.2rem 0 1.2rem}
+  .cform legend{font-weight:600;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .cform label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;margin:.5rem 1.2rem 0 0}
+  .cform button{border:none;cursor:pointer}
 </style>
 </head>
 <body>
@@ -30,7 +40,7 @@
     <h1>Workflow</h1>
     <p class="role">AI help for the paperwork side of running a small business.</p>
     <p class="meta sans">
-      <span>Caolan McArthur, Hinsdale, New Hampshire</span>
+      <span>Caolan McArthur</span>
       <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
     </p>
   </div>
@@ -40,10 +50,10 @@
   <div class="wrap">
     <ul>
       <li><a aria-current="page" href="/workflow/">Home</a></li>
-      <li><a href="/workflow/what-i-set-up/">What I set up</a></li>
+      <li><a href="/workflow/what-i-create/">What I create</a></li>
       <li><a href="/workflow/workshops/">Workshops</a></li>
       <li><a href="/workflow/about/">About</a></li>
-      <li><a href="mailto:cato@catocaolan.com">Email</a></li>
+      <li><a href="/workflow/contact/">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -58,23 +68,11 @@
       New Hampshire and western Massachusetts, including Brattleboro and Keene. You do not need any
       experience with AI.</p>
     <p>
-      <a class="cta" href="mailto:cato@catocaolan.com?subject=A%2020-minute%20conversation">Book a free 20-minute conversation</a>
-      <a class="cta quiet" href="what-i-set-up/">See what I set up</a>
+      <a class="cta" href="/workflow/contact/">Book a free 20-minute conversation</a>
+      <a class="cta quiet" href="/workflow/what-i-create/">See what I create</a>
     </p>
   </section>
 
-  <section id="how">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>We talk.</strong>In a free 20-minute conversation, in person or by phone, I ask
-        how one task gets done now and the hours it takes each week.</li>
-      <li><strong>I set it up with you.</strong>We build the AI help together, at your desk, on
-        accounts in your name. You watch every step and approve every tool before any of your
-        information goes into it.</li>
-      <li><strong>You run it.</strong>I write you a one-page guide. Then you run each step yourself
-        while I watch, so you leave able to do the task without me.</li>
-    </ol>
-  </section>
 
   <section id="examples">
     <h2>Possible first projects</h2>
@@ -86,13 +84,14 @@
       <li><strong>Blank forms</strong><span>A reusable template for intake or orders, in place of
         the form you rewrite every time.</span></li>
     </ul>
-    <p><a href="what-i-set-up/">More examples, by type of business</a></p>
+    <p><a href="/workflow/what-i-create/">More examples, by type of business</a></p>
   </section>
 
   <section id="contact">
     <h2>Start here</h2>
-    <p>Email <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a> with your name, your business, and the one task
-      that takes the most of your week. I will reply to set up the conversation.</p>
+    <p>Tell me about the one task that takes the most of your week. I will reply to set up a free
+      20-minute conversation.</p>
+    <p><a class="cta" href="/workflow/contact/">Go to the contact form</a></p>
   </section>
 
 </div>
