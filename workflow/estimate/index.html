@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant estimate &middot; Workflow</title>
+<meta name="description" content="Answer a few questions and see suggested services and an estimate, then request a free 20-minute call.">
+<!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
+     Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<style>
+  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
+  nav.site a.navbtn:hover{background:#163a31;color:#fff}
+  nav.site a.navbtn[aria-current="page"]{color:#fff}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
+  .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
+    border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:2rem;
+    font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .steps strong{display:block;color:var(--ink);font-size:1.1rem}
+  .facts{padding-left:1.2rem;color:var(--soft)}
+  .facts li{margin-bottom:.45rem}
+  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
+  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
+  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
+  .cards p{font-size:1.02rem;margin:0 0 .4rem}
+  .cards p:last-child{margin-bottom:0}
+  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
+  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
+  .bigcta p{margin:0}
+  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
+  .svc:last-of-type{border-bottom:none}
+  .svc p{margin:0 0 .5rem}
+  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
+  .soon{border-style:dashed !important;background:transparent !important}
+  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
+    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
+
+  .cform{max-width:36rem;margin:0 0 1.2rem}
+  .cform label{display:block;font-weight:600;color:var(--ink);margin:1rem 0 .3rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .cform input:not([type=radio]):not([type=checkbox]),.cform textarea,.cform select{width:100%;font:inherit;font-size:1.05rem;
+    padding:.6rem .7rem;border:1.5px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink);min-height:2.9rem}
+  .cform input:focus-visible,.cform textarea:focus-visible,.cform select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+  .cform [aria-invalid="true"]{border-color:#a3281f !important}
+  .cform fieldset{border:none;padding:0;margin:1.6rem 0 1.2rem;min-width:0}
+  .cform legend{font-weight:700;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:1.15rem;padding:0;margin:0 0 .3rem}
+  .cform .hint{display:block;font-weight:400;color:var(--faint);font-size:.92rem;margin:.1rem 0 .5rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .cform button{border:none;cursor:pointer}
+  .opts{display:grid;gap:.5rem;grid-template-columns:minmax(0,1fr);margin:.4rem 0 0}
+  @media (min-width:36rem){.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cform label.opt{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:0;padding:.7rem .8rem;
+    border:1.5px solid var(--line);border-radius:5px;background:#fff;min-height:2.9rem;cursor:pointer;color:var(--ink)}
+  .cform label.opt input{width:1.3rem;height:1.3rem;margin:.1rem 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  .cform label.opt:has(input:checked){border-color:var(--accent);background:#eef3f1}
+  .cform label.opt strong{display:block;font-weight:600}
+  .cform label.opt small{display:block;color:var(--soft);font-size:.92rem;line-height:1.4;margin-top:.15rem}
+  .status{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem;color:#a3281f;min-height:1.2rem;margin:.4rem 0 0}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.2rem 1.1rem;margin:0 0 2rem}
+  .panel:focus{outline:3px solid var(--focus);outline-offset:2px}
+  .est{list-style:none;padding:0;margin:0 0 1rem}
+  .est li{border-bottom:1px solid var(--line);padding:.8rem 0}
+  .est .row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+  .est .nm{font-weight:600;color:var(--ink)}
+  .est .pr{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink);white-space:nowrap}
+  .est .why{display:block;color:var(--soft);font-size:1rem;margin-top:.2rem}
+  .total{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:700;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1.1rem;margin:0 0 .6rem}
+  .recap{margin:0 0 1rem;padding:0;list-style:none;font-size:1rem}
+  .recap li{padding:.2rem 0;color:var(--soft);overflow-wrap:anywhere}
+  .recap b{color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
+  .cal-head,.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}
+  .cal-head{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.8rem;color:var(--faint);
+    text-align:center;margin:.4rem 0 .25rem}
+  .cal{margin:0 0 1rem}
+  .tile{position:relative;display:block}
+  .tile input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .tile span{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:3rem;padding:.35rem .1rem;
+    border:1.5px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;text-align:center;line-height:1.2;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.9rem;color:var(--ink)}
+  .tile span small{font-size:.75rem;color:var(--faint)}
+  .tile input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tile input:checked + span small{color:#e6efec}
+  .tile input:focus-visible + span{outline:3px solid var(--focus);outline-offset:1px}
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.4rem;margin:0 0 1rem}
+  .done{background:#eef3f1;border-left:4px solid var(--accent);padding:1rem 1.1rem;border-radius:0 5px 5px 0;color:var(--ink)}
+
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Instant estimate</h1>
+    <p class="role">Local help handing the busywork to AI, so you get your week back.</p>
+    <p class="meta sans">
+      <span>Caolan McArthur</span>
+      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
+    </p>
+  </div>
+</header>
+
+<nav class="site" aria-label="Workflow">
+  <div class="wrap">
+    <ul>
+      <li><a href="/workflow/">Home</a></li>
+      <li><a href="/workflow/services/">Services</a></li>
+      <li><a href="/workflow/about/">About</a></li>
+      <li><a class="navbtn" aria-current="page" href="/workflow/estimate/">Get an instant estimate</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+  <section id="form-section">
+    <p class="lede">Tell me a little about your business and what you'd like help with. You'll see
+      suggested services and an estimate right here, and you can pick a time for a free 20-minute
+      call.</p>
+    <p class="asof">Takes about a minute. Only the first question and your contact details are
+      needed.</p>
+
+    <form id="est" class="cform" novalidate>
+      <fieldset>
+        <legend>1. Your business</legend>
+        <span class="hint" id="cat-hint">What kind of business or group? Pick any that fit.</span>
+        <div class="opts two" role="group" aria-describedby="cat-hint">
+          <label class="opt"><input type="checkbox" name="cat" value="retail"><span>Retail shop</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="coop"><span>Food co-op or grocery</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="food"><span>Restaurant or cafe</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="appt"><span>Appointment practice (massage, salon, tutoring)</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="trades"><span>Trades and home services (lawn care, repairs)</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="rental"><span>Landlord or short-term rental</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="nonprofit"><span>Nonprofit or community group</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="office"><span>Professional office (law, accounting)</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="arts"><span>Arts, entertainment or venue</span></label>
+          <label class="opt"><input type="checkbox" name="cat" value="other"><span>Something else</span></label>
+        </div>
+
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" autocomplete="name" maxlength="100" required>
+        <label for="f-biz">Business or organization <span class="hint" style="display:inline">(optional)</span></label>
+        <input id="f-biz" name="business" autocomplete="organization" maxlength="120">
+        <label for="f-town">Town <span class="hint" style="display:inline">(optional)</span></label>
+        <input id="f-town" name="town" autocomplete="address-level2" maxlength="80">
+        <label for="f-reach">Email or phone</label>
+        <input id="f-reach" name="reach" autocomplete="email" maxlength="120" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. What interests you</legend>
+        <span class="hint" id="svc-hint">Pick at least one. Not sure? Pick the first.</span>
+        <div class="opts" role="group" aria-describedby="svc-hint">
+          <label class="opt"><input type="checkbox" name="svc" value="setup"><span><strong>AI setup for one task</strong>
+            <small>We pick one job, like replies or a newsletter, and I set up an AI tool for it with you.</small></span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="agent"><span><strong>Custom AI agent</strong>
+            <small>An AI helper that does a few steps in a row, then waits for your okay.</small></span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="app"><span><strong>A small custom app or tool</strong>
+            <small>A simple page or spreadsheet of your own, built around how you already work.</small></span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="coaching"><span><strong>Coaching</strong>
+            <small>Learn to do it yourself, one-on-one or in a small group, on your real work.</small></span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="workshop"><span><strong>Private team workshop</strong>
+            <small>A hands-on session for your staff, board or volunteers.</small></span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="support"><span><strong>Monthly support</strong>
+            <small>A monthly check-in to keep what we built working as things change.</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Tell me about it</legend>
+        <label for="f-q1">What task takes the most of your week, and how do you do it now?</label>
+        <textarea id="f-q1" name="q1" rows="4" maxlength="600" required></textarea>
+        <label for="f-q2">What would "done" look like for you? <span class="hint" style="display:inline">(optional)</span></label>
+        <textarea id="f-q2" name="q2" rows="3" maxlength="400"></textarea>
+        <label for="f-q3">What tools do you already use? <span class="hint" style="display:inline">(optional)</span></label>
+        <input id="f-q3" name="q3" maxlength="200" placeholder="Email, spreadsheets, a booking app...">
+      </fieldset>
+
+      <button type="submit" class="cta">See my estimate</button>
+      <p id="est-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="asof">Your answers go only to my email, and only when you send it. Nothing is stored
+      on this site. Please leave out health details, card numbers and passwords.</p>
+  </section>
+
+  <section id="result" class="panel" tabindex="-1" hidden>
+    <h2>Your estimate</h2>
+    <p id="res-note"></p>
+    <ul class="est" id="res-list"></ul>
+    <p class="total"><span>Estimated total for a first project</span><span id="res-total"></span></p>
+    <p id="res-monthly"></p>
+    <p>This is an estimate. I'll confirm the price in writing after we talk.</p>
+    <p>Nonprofit or community group? <a href="mailto:cato@catocaolan.com?subject=Workflow%20sliding-scale%20pricing">Get in touch</a>
+      about sliding-scale pricing.</p>
+    <button type="button" id="to-schedule" class="cta">Schedule your free 20-minute consultation</button>
+  </section>
+
+  <section id="schedule" class="panel" tabindex="-1" hidden>
+    <h2>Pick a time to talk</h2>
+    <p>Here's what you told me:</p>
+    <ul class="recap" id="recap"></ul>
+
+    <form id="sched" class="cform" novalidate>
+      <fieldset>
+        <legend>How should we talk?</legend>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="how" value="By phone" checked><span>By phone</span></label>
+          <label class="opt"><input type="radio" name="how" value="In person"><span>In person</span></label>
+        </div>
+      </fieldset>
+
+      <!-- PLACEHOLDER AVAILABILITY: weekdays for the next three weeks, at 10:00, 11:00,
+           1:00, 2:00 and 3:00 Eastern. Replace with Caolan's real hours when he sends them
+           (the DAYS_AHEAD and TIMES settings in the script below). -->
+      <fieldset>
+        <legend>Pick a day</legend>
+        <span class="hint">Weekdays over the next three weeks.</span>
+        <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+        <div class="cal" id="cal" role="radiogroup" aria-label="Day"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Pick a time</legend>
+        <span class="hint">All times are Eastern.</span>
+        <div class="times" id="times" role="radiogroup" aria-label="Time"></div>
+      </fieldset>
+
+      <button type="submit" class="cta">Request this time</button>
+      <p id="sched-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="done" class="done" tabindex="-1" hidden>
+      <p style="margin:0 0 .5rem;color:var(--ink)">Your email app should open with your request filled in. Send it, and I'll confirm the time by email.</p>
+      <p class="asof" style="margin:0">If nothing opened, <a id="mail-again" href="mailto:cato@catocaolan.com">try this link</a>
+        or write to cato@catocaolan.com directly.</p>
+    </div>
+  </section>
+
+<!-- FUTURE: per the owner, a later version needs a booking service and an email service:
+     a confirmation sent on booking, and a reminder at 10:00 a.m. the day before.
+     For now the request travels by mailto: from the visitor's own email app, the same
+     pattern as the old contact form, and nothing is stored or sent by this page. -->
+<script>
+(function () {
+  var EMAIL = "cato@catocaolan.com";
+
+  // Prices, exactly as the owner set them. Single numbers, no ranges.
+  var SERVICES = {
+    setup:    { name: "AI setup for one task", price: 400, text: "$400",
+                detail: "Half-day session plus a written guide" },
+    agent:    { name: "Custom AI agent", price: 1500, text: "$1,500",
+                detail: "Designed, built and tested, with a guide" },
+    app:      { name: "Small custom app or tool", price: 1200, text: "$1,200",
+                detail: "Built and tested with you, with a guide" },
+    coaching: { name: "Coaching, 2 hours", price: 350, text: "$350",
+                detail: "$175 per hour; two hours is typical for a first project" },
+    workshop: { name: "Private team workshop", price: 2000, text: "$2,000",
+                detail: "Planning, the session, handouts and follow-up" },
+    support:  { name: "Monthly support", monthly: 250, text: "$250 per month",
+                detail: "Ongoing, separate from the one-time total" }
+  };
+  var ORDER = ["setup", "agent", "app", "coaching", "workshop", "support"];
+  var INTEREST_LABELS = {
+    setup: "AI setup for one task", agent: "Custom AI agent", app: "A small custom app or tool",
+    coaching: "Coaching", workshop: "Private team workshop", support: "Monthly support"
+  };
+
+  var CATS = {
+    retail:    { label: "Retail shop", ex: "product descriptions and the weekly email" },
+    coop:      { label: "Food co-op or grocery", ex: "member newsletters and the reorder sheet" },
+    food:      { label: "Restaurant or cafe", ex: "specials posts, menu updates and staff checklists" },
+    appt:      { label: "Appointment practice", ex: "booking replies and appointment reminders" },
+    trades:    { label: "Trades and home services", ex: "quotes, scheduling messages and follow-ups" },
+    rental:    { label: "Landlord or short-term rental", ex: "guest messages and a house guide" },
+    nonprofit: { label: "Nonprofit or community group", ex: "grant drafts, funder reports and volunteer emails" },
+    office:    { label: "Professional office", ex: "routine letters and meeting notes" },
+    arts:      { label: "Arts, entertainment or venue", ex: "event listings, posts and volunteer schedules" },
+    other:     { label: "Something else", ex: "" }
+  };
+
+  var WHY = {
+    setup:    "One half-day session gets one task running, like {ex}, with a written guide you keep.",
+    agent:    "An agent can take a few steps in a row on {ex}, then wait for your okay before anything goes out.",
+    app:      "A small tool built around how you already work, for things like {ex}.",
+    coaching: "Two hours of practice on your own work, such as {ex}, so you can carry on yourself.",
+    workshop: "Gets your whole team on the same page, practicing with examples like {ex}.",
+    support:  "I check in each month and adjust what we built for {ex} as things change."
+  };
+
+  // Placeholder availability (see the HTML comment above the calendar).
+  var DAYS_AHEAD = 15; // weekdays, starting tomorrow: about three weeks
+  var TIMES = ["10:00 a.m.", "11:00 a.m.", "1:00 p.m.", "2:00 p.m.", "3:00 p.m."];
+  var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+                "September", "October", "November", "December"];
+
+  var form = document.getElementById("est");
+  var status = document.getElementById("est-status");
+  var result = document.getElementById("result");
+  var schedule = document.getElementById("schedule");
+  var sched = document.getElementById("sched");
+  var schedStatus = document.getElementById("sched-status");
+  var done = document.getElementById("done");
+
+  function money(n) {
+    return "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function checked(root, name) {
+    var out = [], els = root.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < els.length; i++) { if (els[i].checked) { out.push(els[i].value); } }
+    return out;
+  }
+  function val(name) { return form.elements[name].value.trim(); }
+
+  function exampleFor(cats) {
+    var ex = [];
+    for (var i = 0; i < cats.length; i++) {
+      var c = CATS[cats[i]];
+      if (c && c.ex) { ex.push(c.ex); }
+    }
+    // The first category that has an example drives the line; one keeps it short.
+    return ex.length ? ex[0] : "the task you described";
+  }
+
+  function estimate(cats, svcs) {
+    var picks = [], note = "";
+    for (var i = 0; i < ORDER.length; i++) {
+      if (svcs.indexOf(ORDER[i]) >= 0) { picks.push(ORDER[i]); }
+    }
+    var oneTime = 0;
+    for (var j = 0; j < picks.length; j++) { if (!SERVICES[picks[j]].monthly) { oneTime++; } }
+    if (!oneTime) {
+      // Nothing that maps to a first project: start with one task.
+      picks.unshift("setup");
+      note = picks.length > 1
+        ? "Monthly support works best once something is set up, so I've added a first task to start with."
+        : "Most people start with one task, so that's my suggestion.";
+    }
+    var ex = exampleFor(cats), lines = [], total = 0, monthly = 0;
+    for (var k = 0; k < picks.length; k++) {
+      var s = SERVICES[picks[k]];
+      lines.push({ key: picks[k], name: s.name, text: s.text, detail: s.detail,
+                   monthly: !!s.monthly, why: WHY[picks[k]].replace("{ex}", ex) });
+      if (s.monthly) { monthly += s.monthly; } else { total += s.price; }
+    }
+    return { lines: lines, total: total, monthly: monthly, note: note };
+  }
+
+  function gather() {
+    return {
+      cats: checked(form, "cat"), svcs: checked(form, "svc"),
+      name: val("name"), business: val("business"), town: val("town"), reach: val("reach"),
+      q1: val("q1"), q2: val("q2"), q3: val("q3")
+    };
+  }
+
+  function validate(d) {
+    var missing = [], first = null;
+    function flag(el, bad) { if (el.setAttribute) { el.setAttribute("aria-invalid", bad ? "true" : "false"); } }
+    flag(form.elements.name, !d.name);
+    flag(form.elements.reach, !d.reach);
+    flag(form.elements.q1, !d.q1);
+    if (!d.name) { missing.push("your name"); first = first || form.elements.name; }
+    if (!d.reach) { missing.push("an email or phone number"); first = first || form.elements.reach; }
+    if (!d.svcs.length) { missing.push("at least one thing that interests you"); first = first || form.querySelector('input[name="svc"]'); }
+    if (!d.q1) { missing.push("the first question in part 3"); first = first || form.elements.q1; }
+    if (missing.length) {
+      var list = missing.length === 1 ? missing[0]
+        : missing.slice(0, -1).join(", ") + " and " + missing[missing.length - 1];
+      status.textContent = "Please add " + list + ".";
+      if (first) { first.focus(); }
+      return false;
+    }
+    status.textContent = "";
+    return true;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+
+  function showEstimate(est) {
+    var list = document.getElementById("res-list");
+    list.innerHTML = "";
+    for (var i = 0; i < est.lines.length; i++) {
+      var l = est.lines[i], li = el("li"), row = el("span", "row");
+      row.appendChild(el("span", "nm", l.name));
+      row.appendChild(el("span", "pr", l.text));
+      li.appendChild(row);
+      li.appendChild(el("span", "why", l.why));
+      list.appendChild(li);
+    }
+    var note = document.getElementById("res-note");
+    note.textContent = est.note;
+    note.hidden = !est.note;
+    document.getElementById("res-total").textContent = money(est.total);
+    var m = document.getElementById("res-monthly");
+    m.textContent = est.monthly ? "Ongoing: Monthly support, " + money(est.monthly) + " per month. Not included in the total above." : "";
+    m.hidden = !est.monthly;
+    result.hidden = false;
+  }
+
+  var current = null;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = gather();
+    if (!validate(d)) { return; }
+    current = { data: d, est: estimate(d.cats, d.svcs) };
+    showEstimate(current.est);
+    if (!schedule.hidden) { fillRecap(); }
+    result.focus();
+    if (result.scrollIntoView) { result.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+
+  function catLabels(cats) {
+    var out = [];
+    for (var i = 0; i < cats.length; i++) { if (CATS[cats[i]]) { out.push(CATS[cats[i]].label); } }
+    return out;
+  }
+  function svcLabels(svcs) {
+    var out = [];
+    for (var i = 0; i < svcs.length; i++) { if (INTEREST_LABELS[svcs[i]]) { out.push(INTEREST_LABELS[svcs[i]]); } }
+    return out;
+  }
+
+  function fillRecap() {
+    var d = current.data, ul = document.getElementById("recap");
+    ul.innerHTML = "";
+    var rows = [["Name", d.name], ["Business", d.business], ["Town", d.town], ["Reach you at", d.reach],
+                ["Business type", catLabels(d.cats).join(", ")], ["Interested in", svcLabels(d.svcs).join(", ")],
+                ["Estimate", money(current.est.total) + (current.est.monthly ? " plus " + money(current.est.monthly) + " per month" : "")]];
+    for (var i = 0; i < rows.length; i++) {
+      if (!rows[i][1]) { continue; }
+      var li = el("li");
+      li.appendChild(el("b", null, rows[i][0] + ": "));
+      li.appendChild(document.createTextNode(rows[i][1]));
+      ul.appendChild(li);
+    }
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function buildCalendar() {
+    var cal = document.getElementById("cal"), d = new Date(), added = 0, first = true;
+    d.setHours(12, 0, 0, 0);
+    while (added < DAYS_AHEAD) {
+      d.setDate(d.getDate() + 1);
+      var wd = d.getDay();
+      if (wd === 0 || wd === 6) { continue; }
+      if (first) {
+        for (var b = 1; b < wd; b++) { cal.appendChild(el("span")); } // blank cells before the first day
+        first = false;
+      }
+      var lab = el("label", "tile"), inp = document.createElement("input"), face = el("span");
+      inp.type = "radio"; inp.name = "day";
+      inp.value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      inp.setAttribute("data-label", DAY_NAMES[wd] + ", " + MONTHS[d.getMonth()] + " " + d.getDate());
+      inp.setAttribute("aria-label", DAY_NAMES[wd] + ", " + MONTHS[d.getMonth()] + " " + d.getDate());
+      face.appendChild(document.createTextNode(MONTHS[d.getMonth()].slice(0, 3) + " " + d.getDate()));
+      face.appendChild(el("small", null, DAY_NAMES[wd].slice(0, 3)));
+      lab.appendChild(inp); lab.appendChild(face);
+      cal.appendChild(lab);
+      added++;
+    }
+    var times = document.getElementById("times");
+    for (var t = 0; t < TIMES.length; t++) {
+      var tl = el("label", "tile"), ti = document.createElement("input"), tf = el("span", null, TIMES[t]);
+      ti.type = "radio"; ti.name = "time"; ti.value = TIMES[t];
+      tl.appendChild(ti); tl.appendChild(tf);
+      times.appendChild(tl);
+    }
+  }
+  buildCalendar();
+
+  document.getElementById("to-schedule").addEventListener("click", function () {
+    if (!current) { return; }
+    fillRecap();
+    schedule.hidden = false;
+    schedule.focus();
+    if (schedule.scrollIntoView) { schedule.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+
+  function mailBody(c, dayLabel, time, how) {
+    var d = c.data, est = c.est, lines = [
+      "Consultation request",
+      "Requested time: " + dayLabel + ", " + time + " Eastern",
+      "How to talk: " + how,
+      "",
+      "Name: " + d.name,
+      "Business: " + d.business,
+      "Town: " + d.town,
+      "Reach me at: " + d.reach,
+      "Business type: " + catLabels(d.cats).join(", "),
+      "Interested in: " + svcLabels(d.svcs).join(", "),
+      "",
+      "What task takes the most of my week, and how I do it now:",
+      d.q1,
+      "",
+      "What \"done\" would look like:",
+      d.q2 || "(left blank)",
+      "",
+      "Tools I already use:",
+      d.q3 || "(left blank)",
+      "",
+      "Estimate from the website:"
+    ];
+    for (var i = 0; i < est.lines.length; i++) {
+      lines.push("- " + est.lines[i].name + ": " + est.lines[i].text);
+    }
+    lines.push("Estimated total for a first project: " + money(est.total));
+    if (est.monthly) { lines.push("Ongoing: Monthly support, " + money(est.monthly) + " per month"); }
+    lines.push("(An estimate. Price to be confirmed in writing after we talk.)");
+    return lines.join("\n");
+  }
+
+  sched.addEventListener("submit", function (e) {
+    e.preventDefault();
+    // Re-read the form, in case anything changed since the estimate was shown.
+    var d = gather();
+    if (!validate(d)) { form.scrollIntoView && form.scrollIntoView(); return; }
+    current = { data: d, est: estimate(d.cats, d.svcs) };
+    showEstimate(current.est);
+    fillRecap();
+
+    var day = sched.querySelector('input[name="day"]:checked');
+    var time = sched.querySelector('input[name="time"]:checked');
+    var how = sched.querySelector('input[name="how"]:checked');
+    if (!day || !time) {
+      schedStatus.textContent = !day && !time ? "Please pick a day and a time." : (!day ? "Please pick a day." : "Please pick a time.");
+      return;
+    }
+    schedStatus.textContent = "";
+    var dayLabel = day.getAttribute("data-label");
+    var subj = "Consultation request: " + dayLabel + ", " + time.value + " Eastern (" + (d.business || d.name) + ")";
+    var url = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subj) +
+              "&body=" + encodeURIComponent(mailBody(current, dayLabel, time.value, how ? how.value : ""));
+    document.getElementById("mail-again").href = url;
+    done.hidden = false;
+    done.focus();
+    window.location.href = url;
+  });
+})();
+</script>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Workflow is the local AI service of <a href="/">Caolan McArthur</a> &middot;
+      Hinsdale, New Hampshire &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p class="fine">No trackers, no cookies, no analytics. Nothing on this site loads from anyone
+      else's server.</p>
+  </div>
+</footer>
+
+</body>
+</html>

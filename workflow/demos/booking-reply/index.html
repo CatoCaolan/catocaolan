@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: booking replies &middot; Workflow</title>
+<meta name="description" content="A mock-up of a booking reply drafter. Example output only; no AI runs on the page.">
+<!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
+     Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<style>
+  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
+  nav.site a.navbtn:hover{background:#163a31;color:#fff}
+  nav.site a.navbtn[aria-current="page"]{color:#fff}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
+  .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
+    border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:2rem;
+    font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .steps strong{display:block;color:var(--ink);font-size:1.1rem}
+  .facts{padding-left:1.2rem;color:var(--soft)}
+  .facts li{margin-bottom:.45rem}
+  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
+  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
+  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
+  .cards p{font-size:1.02rem;margin:0 0 .4rem}
+  .cards p:last-child{margin-bottom:0}
+  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
+  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
+  .bigcta p{margin:0}
+  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
+  .svc:last-of-type{border-bottom:none}
+  .svc p{margin:0 0 .5rem}
+  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
+  .soon{border-style:dashed !important;background:transparent !important}
+  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
+    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
+
+  .cform{max-width:36rem;margin:0 0 1.2rem}
+  .cform label{display:block;font-weight:600;color:var(--ink);margin:1rem 0 .3rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
+  .cform input:not([type=radio]):not([type=checkbox]),.cform textarea,.cform select{width:100%;font:inherit;font-size:1.05rem;
+    padding:.6rem .7rem;border:1.5px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink);min-height:2.9rem}
+  .cform input:focus-visible,.cform textarea:focus-visible,.cform select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+  .cform [aria-invalid="true"]{border-color:#a3281f !important}
+  .cform fieldset{border:none;padding:0;margin:1.6rem 0 1.2rem;min-width:0}
+  .cform legend{font-weight:700;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:1.15rem;padding:0;margin:0 0 .3rem}
+  .cform .hint{display:block;font-weight:400;color:var(--faint);font-size:.92rem;margin:.1rem 0 .5rem;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  .cform button{border:none;cursor:pointer}
+  .opts{display:grid;gap:.5rem;grid-template-columns:minmax(0,1fr);margin:.4rem 0 0}
+  @media (min-width:36rem){.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cform label.opt{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:0;padding:.7rem .8rem;
+    border:1.5px solid var(--line);border-radius:5px;background:#fff;min-height:2.9rem;cursor:pointer;color:var(--ink)}
+  .cform label.opt input{width:1.3rem;height:1.3rem;margin:.1rem 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  .cform label.opt:has(input:checked){border-color:var(--accent);background:#eef3f1}
+  .cform label.opt strong{display:block;font-weight:600}
+  .cform label.opt small{display:block;color:var(--soft);font-size:.92rem;line-height:1.4;margin-top:.15rem}
+  .status{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem;color:#a3281f;min-height:1.2rem;margin:.4rem 0 0}
+
+  .demo-box{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem;margin:0 0 1.2rem}
+  .said{font-style:italic;color:var(--soft);border-left:3px solid var(--rule);padding-left:.9rem;margin:0 0 1rem}
+  .out{white-space:pre-line;background:#fff;border:1.5px dashed var(--rule);border-radius:5px;padding:1rem;color:var(--ink);
+    font-size:1.05rem;min-height:4rem}
+  .out ol{margin:0;padding-left:1.4rem;white-space:normal}
+  .out li{margin-bottom:.35rem}
+  .muted{color:var(--faint)}
+
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <h1>Booking reply drafter</h1>
+    <p class="role">Local help handing the busywork to AI, so you get your week back.</p>
+    <p class="meta sans">
+      <span>Caolan McArthur</span>
+      <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a>
+    </p>
+  </div>
+</header>
+
+<nav class="site" aria-label="Workflow">
+  <div class="wrap">
+    <ul>
+      <li><a href="/workflow/">Home</a></li>
+      <li><a href="/workflow/services/">Services</a></li>
+      <li><a href="/workflow/about/">About</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+  <section id="demo">
+    <p class="demo-flag">Demo: example output, no AI is running on this page.</p>
+    <p class="lede">A customer writes in. You get a draft reply in your own voice, ready to read,
+      change and send.</p>
+    <div class="demo-box cform">
+      <label for="d-biz">Your business</label>
+      <select id="d-biz">
+        <option value="massage">Massage practice</option>
+        <option value="lawn">Lawn care</option>
+        <option value="tutor">Tutoring</option>
+      </select>
+      <label for="d-msg">The message you got</label>
+      <select id="d-msg">
+        <option value="new">Asking to book</option>
+        <option value="move">Needs to reschedule</option>
+      </select>
+      <p class="k">Their message</p>
+      <p class="said" id="d-in"></p>
+      <button type="button" class="cta" id="d-go">Draft a reply</button>
+    </div>
+    <p class="k">Draft reply</p>
+    <div class="out" id="d-out" aria-live="polite"><span class="muted">Press "Draft a reply" to see an example.</span></div>
+    <p class="asof">Demo: example output, no AI is running on this page. In real life, a person reads every draft and changes what they
+      like before anything is sent.</p>
+    <p><a href="/workflow/about/#demos">Back to the demos</a></p>
+  </section>
+<script>
+(function () {
+  var IN = {
+    massage: { "new": "Hi! Do you have anything Thursday afternoon? It would be my first visit. - Sam",
+               move: "So sorry, something came up at work. Can I move my Tuesday 2:00 to later in the week? - Robin" },
+    lawn:    { "new": "Hello, we just moved in on Elm Street and need someone for mowing every other week. Are you taking new folks? - Pat",
+               move: "Rain is coming Friday. Could you come Saturday instead? - Lee" },
+    tutor:   { "new": "My daughter is in 7th grade and struggling with fractions. Do you have weekday openings? - Jordan",
+               move: "We have a school concert Wednesday. Could we switch this week's session to Thursday? - Casey" }
+  };
+  var OUT = {
+    massage: { "new": "Hi Sam,\n\nThanks for reaching out, and welcome! I'd love to see you. Thursday afternoon has a couple of openings, and you can pick the one that suits you here: [your booking link].\n\nWhen you book, there's a short form to fill out before your first visit. Plan to arrive about ten minutes early so we can settle in.\n\nSee you soon,\n[Your name]",
+               move: "Hi Robin,\n\nNo trouble at all, these things happen. I've got openings Thursday and Friday later this week. Pick whichever works here: [your booking link], and I'll free up your Tuesday spot.\n\nTake care,\n[Your name]" },
+    lawn:    { "new": "Hi Pat,\n\nWelcome to the neighborhood! Yes, I'm taking new customers, and every-other-week mowing on Elm Street fits my route nicely.\n\nI can stop by this week to take a look and give you a quote. Does a weekday morning work?\n\nThanks,\n[Your name]",
+               move: "Hi Lee,\n\nGood thinking. Saturday works. I'll plan to be there in the morning, weather permitting, and I'll text you if anything changes.\n\nThanks,\n[Your name]" },
+    tutor:   { "new": "Hi Jordan,\n\nThanks for getting in touch. Fractions trip up a lot of 7th graders, and they usually click with a bit of patient practice.\n\nI have weekday openings after school on Mondays and Wednesdays. Would either of those work? The first session is mostly getting to know each other and seeing where she's at.\n\nBest,\n[Your name]",
+               move: "Hi Casey,\n\nOf course, enjoy the concert! Thursday at the same time works on my end. I'll see you then.\n\nBest,\n[Your name]" }
+  };
+  var biz = document.getElementById("d-biz"), msg = document.getElementById("d-msg");
+  var input = document.getElementById("d-in"), out = document.getElementById("d-out");
+  var timer = null;
+  function showIn() {
+    input.textContent = IN[biz.value][msg.value];
+    out.innerHTML = '<span class="muted">Press "Draft a reply" to see an example.</span>';
+  }
+  biz.addEventListener("change", showIn);
+  msg.addEventListener("change", showIn);
+  document.getElementById("d-go").addEventListener("click", function () {
+    clearTimeout(timer);
+    out.innerHTML = '<span class="muted">Drafting...</span>';
+    timer = setTimeout(function () { out.textContent = OUT[biz.value][msg.value]; }, 700);
+  });
+  showIn();
+})();
+</script>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Workflow is the local AI service of <a href="/">Caolan McArthur</a> &middot;
+      Hinsdale, New Hampshire &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
+    <p class="fine">No trackers, no cookies, no analytics. Nothing on this site loads from anyone
+      else's server.</p>
+  </div>
+</footer>
+
+</body>
+</html>

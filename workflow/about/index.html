@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About &middot; Workflow</title>
-<meta name="description" content="About Caolan McArthur, who runs Workflow from Hinsdale, New Hampshire.">
+<meta name="description" content="About Caolan McArthur, who runs Workflow from Hinsdale, New Hampshire, and demos you can try.">
 <!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
      Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
+  nav.site a.navbtn:hover{background:#163a31;color:#fff}
+  nav.site a.navbtn[aria-current="page"]{color:#fff}
   .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
   .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
   .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
@@ -19,16 +22,25 @@
   .steps strong{display:block;color:var(--ink);font-size:1.1rem}
   .facts{padding-left:1.2rem;color:var(--soft)}
   .facts li{margin-bottom:.45rem}
-  .cform{max-width:34rem;margin:0 0 1.2rem}
-  .cform label{display:block;font-weight:600;color:var(--ink);margin:1rem 0 .3rem;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
-  .cform input:not([type=radio]),.cform textarea{width:100%;font:inherit;font-size:1.05rem;padding:.6rem .7rem;
-    border:1.5px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink)}
-  .cform input:focus-visible,.cform textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
-  .cform fieldset{border:none;padding:0;margin:1.2rem 0 1.2rem}
-  .cform legend{font-weight:600;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
-  .cform label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;margin:.5rem 1.2rem 0 0}
-  .cform button{border:none;cursor:pointer}
+  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
+  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
+  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
+  .cards p{font-size:1.02rem;margin:0 0 .4rem}
+  .cards p:last-child{margin-bottom:0}
+  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
+  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
+  .bigcta p{margin:0}
+  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
+  .svc:last-of-type{border-bottom:none}
+  .svc p{margin:0 0 .5rem}
+  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
+  .soon{border-style:dashed !important;background:transparent !important}
+  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
+    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
+
 </style>
 </head>
 <body>
@@ -50,10 +62,9 @@
   <div class="wrap">
     <ul>
       <li><a href="/workflow/">Home</a></li>
-      <li><a href="/workflow/what-i-create/">What I create</a></li>
-      <li><a href="/workflow/workshops/">Workshops</a></li>
+      <li><a href="/workflow/services/">Services</a></li>
       <li><a aria-current="page" href="/workflow/about/">About</a></li>
-      <li><a href="/workflow/contact/">Contact</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
     </ul>
   </div>
 </nav>
@@ -64,24 +75,76 @@
   <section id="me">
     <p class="lede">I'm Caolan McArthur. I live in Hinsdale, just across the river from
       Brattleboro, and I'll come to you.</p>
-    <p>I started at MapChat as a contractor, building data pipelines with AI. Four months in, they
-      asked me to run their games department, which hadn't released a game yet. I was the only
-      person in it. So I designed a team of 17 AI agents, gave each one its own job in design,
-      coding or testing, and directed the work. I also built a review process that checked every
-      release before it reached players. Our first game launched on Google Play, and twelve more
-      followed over the next six weeks. Thirteen are live on the iOS App Store now.</p>
-    <p>Before that, I spent twenty-three years in operations and quality assurance: manufacturing,
-      hotel night audit, film sets, a games studio. What I loved in every one of those jobs was the
-      same. Problems solved when they're small, and kind gestures that leave a smile on people's
-      faces. In four of them I trained new staff, and teaching is still my favorite part.</p>
+    <p>I like building things that work and leaving them in good hands. I've spent more than
+      twenty years in operations and quality assurance, and training new staff has always been my
+      favorite part.</p>
   </section>
 
-  <section id="why">
-    <h2>Why Workflow</h2>
+  <section id="shipped">
+    <h2>What I've shipped</h2>
+    <p>Thirteen games, designed, built and shipped with a team of AI agents I designed and
+      directed. Each agent had its own job in design, coding or testing, and I built a review step
+      that checked every release before it reached players. All thirteen are live on iOS and
+      Google Play.</p>
+    <ul class="games">
+      <li>Imprompto <span>party</span></li>
+      <li>Emoji Off <span>party</span></li>
+      <li>Pair Play <span>party</span></li>
+      <li>Trivia Night <span>party</span></li>
+      <li>Same Page <span>party</span></li>
+      <li>Crowd Oracle <span>party</span></li>
+      <li>Spill It Out <span>party</span></li>
+      <li>Blackjack <span>cards</span></li>
+      <li>Spades <span>cards</span></li>
+      <li>Poker <span>cards</span></li>
+      <li>Gin Rummy <span>cards</span></li>
+      <li>Whist <span>cards</span></li>
+      <li>Hearts <span>cards</span></li>
+    </ul>
+    <p>The games are played inside one app. Try them:</p>
+    <p><a class="cta quiet" href="https://apps.apple.com/us/app/mapchat-social/id6761695226">Try them on the App Store</a>
+      <a class="cta quiet" href="https://play.google.com/store/apps/details?id=com.mapchat.mobile">Try them on Google Play</a></p>
+  </section>
+
+  <section id="demos">
+    <h2>Demos you can try</h2>
+    <p>Little mock-ups of the kind of help I set up. They run right here in your browser, with
+      example output written ahead of time. No AI is running, and nothing you click is sent
+      anywhere.</p>
+    <ul class="cards two">
+      <li>
+        <h3>Booking reply drafter</h3>
+        <p>Pick a business and a message from a customer, and see the kind of reply draft you'd
+          get to read and send.</p>
+        <p><a href="/workflow/demos/booking-reply/">Try the booking reply demo</a></p>
+      </li>
+      <li>
+        <h3>Newsletter from notes</h3>
+        <p>Tick a few rough notes from a food co-op's week, and see them turned into a newsletter
+          draft.</p>
+        <p><a href="/workflow/demos/newsletter/">Try the newsletter demo</a></p>
+      </li>
+      <li>
+        <h3>Staff how-to builder</h3>
+        <p>Read what an owner said out loud about a task, and see it shaped into a step-by-step
+          guide for new staff.</p>
+        <p><a href="/workflow/demos/how-to/">Try the how-to demo</a></p>
+      </li>
+      <!-- DEMO-APP: Caolan's HTML app goes here, with a screenshot -->
+      <li class="soon">
+        <h3>One more app</h3>
+        <p>More coming soon.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="more">
+    <h2>More about me</h2>
     <p>Workflow is me bringing that same approach home. Find the work that eats your week, build
       AI help that takes the first pass at it, and leave you in charge.</p>
-    <p>My r&eacute;sum&eacute; and portfolio are at <a href="/">catocaolan.com</a>.</p>
-    <p><a class="cta" href="/workflow/contact/">Book a free 20-minute conversation</a></p>
+    <p>My full r&eacute;sum&eacute; and portfolio are on my main site,
+      <a href="/">catocaolan.com</a>.</p>
+    <p><a class="cta" href="/workflow/estimate/">Get an instant estimate</a></p>
   </section>
 
 </div>

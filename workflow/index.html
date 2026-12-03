@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workflow</title>
-<meta name="description" content="Workflow sets up AI help for the paperwork side of running a small business in southern Vermont, southern New Hampshire and western Massachusetts.">
+<meta name="description" content="Workflow sets up AI tools, agents and coaching for small businesses, co-ops and nonprofits around Brattleboro, Vermont and Keene, New Hampshire.">
 <!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
      Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css">
 <style>
+  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
+  nav.site a.navbtn:hover{background:#163a31;color:#fff}
+  nav.site a.navbtn[aria-current="page"]{color:#fff}
   .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
   .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
   .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
@@ -19,16 +22,25 @@
   .steps strong{display:block;color:var(--ink);font-size:1.1rem}
   .facts{padding-left:1.2rem;color:var(--soft)}
   .facts li{margin-bottom:.45rem}
-  .cform{max-width:34rem;margin:0 0 1.2rem}
-  .cform label{display:block;font-weight:600;color:var(--ink);margin:1rem 0 .3rem;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
-  .cform input:not([type=radio]),.cform textarea{width:100%;font:inherit;font-size:1.05rem;padding:.6rem .7rem;
-    border:1.5px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink)}
-  .cform input:focus-visible,.cform textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
-  .cform fieldset{border:none;padding:0;margin:1.2rem 0 1.2rem}
-  .cform legend{font-weight:600;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
-  .cform label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;margin:.5rem 1.2rem 0 0}
-  .cform button{border:none;cursor:pointer}
+  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
+    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
+  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
+  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
+  .cards p{font-size:1.02rem;margin:0 0 .4rem}
+  .cards p:last-child{margin-bottom:0}
+  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
+  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
+  .bigcta p{margin:0}
+  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
+  .svc:last-of-type{border-bottom:none}
+  .svc p{margin:0 0 .5rem}
+  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
+  .soon{border-style:dashed !important;background:transparent !important}
+  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
+    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
+
 </style>
 </head>
 <body>
@@ -50,10 +62,9 @@
   <div class="wrap">
     <ul>
       <li><a aria-current="page" href="/workflow/">Home</a></li>
-      <li><a href="/workflow/what-i-create/">What I create</a></li>
-      <li><a href="/workflow/workshops/">Workshops</a></li>
+      <li><a href="/workflow/services/">Services</a></li>
       <li><a href="/workflow/about/">About</a></li>
-      <li><a href="/workflow/contact/">Contact</a></li>
+      <li><a class="navbtn" href="/workflow/estimate/">Get an instant estimate</a></li>
     </ul>
   </div>
 </nav>
@@ -62,38 +73,99 @@
 <div class="wrap">
 
   <section id="offer">
-    <p class="lede">Running a small business means a lot of writing nobody sees. Booking replies,
-      reminders, the newsletter, the same answer to the same question for the fifth time this week.
-      I help you hand that part to AI, and I stick around until you're comfortable running it
+    <p class="lede">I help small businesses, co-ops and nonprofits around Brattleboro and Keene
+      hand their busywork to AI, then stick around until you're comfortable running it
       yourself.</p>
-    <p>I'm here for shops, co-ops, nonprofits and solo folks around Brattleboro, Keene and the
-      towns in between. No AI experience needed. Honestly, it helps if you're a little skeptical.</p>
-    <p>For bigger jobs with a few moving parts, I also set up AI agents. And if you'd rather learn
-      to do it yourself, I coach that too.</p>
-    <p>
-      <a class="cta" href="/workflow/contact/">Book a free 20-minute conversation</a>
-      <a class="cta quiet" href="/workflow/what-i-create/">See what I create</a>
-    </p>
+    <p>That might be one AI tool set up for one task, a custom agent (an AI helper that does a few
+      steps in a row, then waits for your okay), a small app of your own, or coaching so you can do
+      it yourself. No AI experience needed. Honestly, it helps if you're a little skeptical.</p>
+    <p><a class="cta" href="/workflow/estimate/">Get an instant estimate</a>
+      <a class="cta quiet" href="/workflow/services/">See my services</a></p>
   </section>
 
-  <section id="examples">
-    <h2>A few places to start</h2>
-    <ul class="practice">
-      <li><strong>Booking replies and reminders</strong><span>Answers to booking requests and
-        appointment reminders, drafted in your own voice and ready for you to send.</span></li>
-      <li><strong>The weekly newsletter</strong><span>Hand over your rough notes. Get back a draft
-        you'd be glad to put your name on.</span></li>
-      <li><strong>Forms you keep rewriting</strong><span>One good template for intake or orders,
-        so you're not starting from scratch every time.</span></li>
+  <section id="roadblocks">
+    <h2>Common roadblocks</h2>
+    <p>These are the snags I hear about most from small businesses. Each one comes with what I'd
+      build for it, and a quick example.</p>
+    <ul class="cards two">
+      <li>
+        <h3>The same questions, over and over</h3>
+        <p><span class="k">What I build</span>One good answer sheet in your words, plus an AI tool
+          that drafts a reply from it whenever you paste in a question.</p>
+        <p><span class="k">For example</span>A yarn shop gets asked about class times and shipping
+          every day. Now a draft answer is ready in seconds, and the owner reads it before it
+          goes.</p>
+      </li>
+      <li>
+        <h3>Booking back-and-forth and no-shows</h3>
+        <p><span class="k">What I build</span>A booking page clients can use on their own, with
+          friendly reminders written in your voice.</p>
+        <p><span class="k">For example</span>A massage practice lets clients pick an open slot
+          online. A reminder goes out the day before, with a kind, clear note on how to
+          reschedule.</p>
+      </li>
+      <li>
+        <h3>Writing that never gets done</h3>
+        <p><span class="k">What I build</span>An AI setup that turns your rough notes into a first
+          draft that sounds like you. Newsletters, posts, product descriptions.</p>
+        <p><span class="k">For example</span>A food co-op jots five bullet points on Monday and has
+          a member newsletter draft by lunch, ready for a staff member to check and send.</p>
+      </li>
+      <li>
+        <h3>Forms and paperwork rewritten every time</h3>
+        <p><span class="k">What I build</span>One good template for each form you keep
+          redoing, with AI help to fill in the routine parts.</p>
+        <p><span class="k">For example</span>A lawn care business stops starting quotes from a
+          blank page. A spreadsheet, set up with AI help, does the math, and the quote letter is
+          already written.</p>
+      </li>
+      <li>
+        <h3>Meeting notes that never become actions</h3>
+        <p><span class="k">What I build</span>A simple routine: paste in the notes, get back a
+          short list of who's doing what, by when.</p>
+        <p><span class="k">For example</span>A nonprofit board's secretary turns an hour of notes
+          into a tidy action list, checks it, and sends it the same evening.</p>
+      </li>
+      <li>
+        <h3>Instructions that live only in your head</h3>
+        <p><span class="k">What I build</span>Step-by-step how-to guides for your staff. You talk
+          through the task, and AI helps shape it into a guide you approve.</p>
+        <p><span class="k">For example</span>A cafe owner talks through closing up for ten minutes.
+          New staff get a one-page checklist they can follow on their first night.</p>
+      </li>
+      <li>
+        <h3>Grant writing and funder reports</h3>
+        <p><span class="k">What I build</span>A grant kit: one file of your program facts, and an
+          AI setup that drafts paragraphs from it for you to edit.</p>
+        <p><span class="k">For example</span>A community group starts its annual funder report
+          from last year's facts. A spreadsheet, set up with AI help, does the math on the
+          numbers.</p>
+      </li>
+      <li>
+        <h3>Hard to find online</h3>
+        <p><span class="k">What I build</span>Up-to-date listings, a simple one-page website if you
+          need one, and ready-to-edit replies for reviews.</p>
+        <p><span class="k">For example</span>A diner's hours were wrong on its map listing. Now the
+          listing is right, there's a page with the menu, and every review gets a kind reply.</p>
+      </li>
+      <li>
+        <h3>Ordering and inventory guesswork</h3>
+        <p><span class="k">What I build</span>An ordering spreadsheet built around how you already
+          order, or a small custom tool if a spreadsheet won't do.</p>
+        <p><span class="k">For example</span>A general store's reorder sheet looks at last month's
+          sales and suggests amounts. A spreadsheet, set up with AI help, does the math. The owner
+          makes the call.</p>
+      </li>
     </ul>
-    <p><a href="/workflow/what-i-create/">More ideas, by type of business</a></p>
   </section>
 
-  <section id="contact">
+  <section id="start">
     <h2>Start here</h2>
-    <p>Got a task that eats your week? Tell me about it, and we'll find twenty minutes to talk.
-      Free, and no pressure.</p>
-    <p><a class="cta" href="/workflow/contact/">Go to the contact form</a></p>
+    <div class="bigcta">
+      <a class="cta" href="/workflow/estimate/">Get an instant estimate</a>
+      <p class="asof">Takes about a minute. You'll see suggested services and prices right away,
+        and you can book a free 20-minute call from there.</p>
+    </div>
   </section>
 
 </div>
