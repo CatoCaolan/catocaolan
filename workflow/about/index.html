@@ -40,6 +40,9 @@
   .soon{border-style:dashed !important;background:transparent !important}
   .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
     padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
+  .shot{margin:0 0 1.4rem}
+  .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+  .shot figcaption{color:var(--soft);font-size:.95rem;margin-top:.4rem}
 
 </style>
 </head>
@@ -125,12 +128,25 @@
           guide for new staff.</p>
         <p><a href="/workflow/demos/how-to/">Try the how-to demo</a></p>
       </li>
-      <!-- DEMO-APP: Caolan's HTML app goes here, with a screenshot -->
-      <li class="soon">
-        <h3>One more app</h3>
-        <p>More coming soon.</p>
-      </li>
     </ul>
+  </section>
+
+  <section id="tracker">
+    <h2>An app in daily use: Work Tracker</h2>
+    <p>A ticket board and weekly timesheet, built for a working professional. It runs in the
+      browser and keeps everything in one file on her own computer. AI adds tickets and logs time
+      when she asks in plain words.</p>
+    <figure class="shot">
+      <img src="/workflow/img/tracker-board.png" width="1400" height="900" loading="lazy"
+        alt="Work Tracker board: To Do, In Progress, Blocked and Done columns of ticket cards, each with a priority and a due date.">
+      <figcaption>The board. Tickets move from To Do to Done, with priorities and due dates.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/workflow/img/tracker-time.png" width="1400" height="900" loading="lazy"
+        alt="Work Tracker timesheet: one week of time entries by day, with category, task, linked ticket and hours, and a bar showing 23 of 40 hours.">
+      <figcaption>The timesheet. Each entry links to a ticket, and the week adds itself up.</figcaption>
+    </figure>
+    <p class="asof">Shown with made-up sample data.</p>
   </section>
 
   <section id="more">
