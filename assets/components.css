@@ -66,6 +66,9 @@
 
 /* Machines */
 .cm-machine{display:block;width:100%;height:auto;overflow:visible}
+/* a finger held on a machine runs it; it should not select the drawing, flash gray or open a menu. Words stay selectable */
+.cm-machine,.cm-machine *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.cm-machine{touch-action:manipulation}
 .cm-machine .k{fill:var(--ink)}.cm-machine .s{fill:var(--spruce)}.cm-machine .b{fill:var(--butter)}.cm-machine .p{fill:var(--bubblegum)}.cm-machine .t{fill:var(--tomato);stroke:var(--plate);stroke-width:4}.cm-machine .w{fill:var(--plate)}
 .cm-plate[data-body]:not([data-body=plate]) .cm-link{text-decoration-color:currentColor}
 [data-body=butter] .cm-machine .k,[data-body=bubblegum] .cm-machine .k{fill:var(--on-bright)}
