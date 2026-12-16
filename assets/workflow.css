@@ -6,7 +6,7 @@
 .example{color:var(--ink-soft);font-size:16.5px;line-height:1.45}
 .cm-plate[data-body]:not([data-body=plate]) .example{color:inherit}
 .cm-plate[data-body=bubblegum] .cm-machine .p{fill:var(--on-bright)}
-.cm-plate[data-body=butter] .cm-machine .w{fill:#fff}
+.cm-plate:is([data-body=butter],[data-body=bubblegum]) .cm-machine .w{fill:#fff}
 .jobs .cm-plate:not(.wide) svg{max-width:280px}
 .jobs .side{grid-template-columns:1fr 1.1fr}
 .label{font:500 14px/1.45 var(--font-readout);font-variation-settings:"CASL" 0,"MONO" 1}
@@ -111,3 +111,16 @@
   .panel{margin-top:40px!important}
 }
 @media(max-width:350px){.nav .cm-handle{font-size:13px;padding:0 12px}}
+/* the form filler: blank sheets run in, filled sheets run out; on leaving, the filled ones are filed and a new pile comes up */
+.is-on .wf-in{transform:translateX(83px);animation:wf-in 420ms var(--ease-feed) var(--d) both}
+.is-on .wf-out{transform:translateX(83px);animation:wf-in 480ms var(--ease-emerge) var(--d) both}
+.is-off .wf-out{animation:wf-file 420ms var(--ease-exit) both}
+.is-off .wf-in{animation:wf-refill 480ms var(--ease-emerge) calc(350ms + var(--d)) both}
+@keyframes wf-in{from{transform:none}to{transform:translateX(83px)}}
+@keyframes wf-file{from{transform:translateX(83px)}99.9%{transform:translate(83px,90px)}to{transform:none}}
+@keyframes wf-refill{from{transform:translateY(90px)}to{transform:none}}
+/* a ball rolls out and waits; on leaving it goes on into the bin and the next one comes up. It never rolls backward */
+.is-on .wf-ball{transform:translateX(var(--wait));animation:wf-roll 900ms var(--ease-roll) both}
+.is-off .wf-ball{animation:wf-next 1100ms both}
+@keyframes wf-roll{from{transform:none}to{transform:translateX(var(--wait))}}
+@keyframes wf-next{0%{transform:translateX(var(--wait));animation-timing-function:var(--ease-feed)}50%{transform:translateX(var(--bin));animation-timing-function:step-end}60%{transform:translateX(var(--from));animation-timing-function:var(--ease-emerge)}100%{transform:none}}
