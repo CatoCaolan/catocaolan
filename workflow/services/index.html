@@ -1,210 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services &middot; Workflow</title>
 <meta name="description" content="Workflow's services and prices, and the workshops available to businesses and groups.">
-<!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
-     Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css">
-<style>
-  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
-  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
-  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  header.wf .brand a{color:var(--ink);text-decoration:none}
-  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
-    border-radius:4px;margin-right:.32em;vertical-align:.06em}
-  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
-  header.wf .meta{margin:0 0 .15rem}
-  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
-  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
-  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
-  nav.site a.navbtn:hover{background:#163a31;color:#fff}
-  nav.site a.navbtn[aria-current="page"]{color:#fff}
-  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
-  .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
-    border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:2rem;
-    font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
-  .steps strong{display:block;color:var(--ink);font-size:1.1rem}
-  .facts{padding-left:1.2rem;color:var(--soft)}
-  .facts li{margin-bottom:.45rem}
-  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
-    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
-  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
-  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
-  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
-  .cards p{font-size:1.02rem;margin:0 0 .4rem}
-  .cards p:last-child{margin-bottom:0}
-  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
-  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
-  .bigcta p{margin:0}
-  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
-  .svc:last-of-type{border-bottom:none}
-  .svc p{margin:0 0 .5rem}
-  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
-  .soon{border-style:dashed !important;background:transparent !important}
-  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
-    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
-  .shot{margin:0 0 1.4rem}
-  .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
-  .shot figcaption{color:var(--soft);font-size:.95rem;margin-top:.4rem}
-
-</style>
-</head>
-<body>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="wf">
-  <div class="wrap brandrow">
-    <div>
-      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
-      <p class="brand"><a href="/workflow/">Workflow</a></p>
-      <p class="role">Automate your busywork and get your week back.</p>
-    </div>
-    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-  </div>
-</header>
-
-<nav class="site" aria-label="Workflow">
-  <div class="wrap">
-    <ul>
-      <li><a href="/workflow/">Home</a></li>
-      <li><a aria-current="page" href="/workflow/services/">Services</a></li>
-      <li><a href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
-    </ul>
-  </div>
-</nav>
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f5a4a'/%3E%3Cpath d='M6 9l5 14 5-11 5 11 5-14' fill='none' stroke='%23f6fbfd' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/workflow.css">
+<script src="/assets/components.js" defer></script><script src="/assets/workflow.js" defer></script></head>
+<body class="cm"><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="name cm-hand" href="/workflow/">Workflow</a>
+<nav class="cm-rail" aria-label="Workflow" style="--n:3;--at:1"><a href="/workflow/">Home</a><a href="/workflow/services/" aria-current=page>Services</a><a href="/workflow/about/">About</a><i></i></nav>
+<a class="cm-handle" href="/workflow/estimate/">Get an Instant Estimate</a></header>
 <main id="main">
-<div class="wrap">
-<h1 class="ptitle">Services</h1>
-
-  <section id="services">
-    <div class="svc" id="setup">
-      <h3>AI setup for one task</h3>
+<section class="sec" id="services"><h1 class="cm-hand cm-title">Services</h1><div class="cm-bench svc cm-run" id="setup"><div class="cm-plate machine"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a toaster. It does one job, and the toast comes up"><g class="feed"></g><g class="slide" style="--dx:0px;--dy:-34px"><g transform="rotate(-6 84 70)"><path class="b" d="M56 110V58a14 14 0 0 1 14-14h30a14 14 0 0 1 14 14v52z"/></g><path class="b" d="M120 110V58a14 14 0 0 1 14-14h30a14 14 0 0 1 14 14v52z"/></g><path class="s" d="M28 168V104a28 28 0 0 1 28-28h118a28 28 0 0 1 28 28v64z"/><rect class="k" x="50" y="76" width="130" height="9"/><rect class="p" x="28" y="126" width="174" height="18"/><rect class="k" x="202" y="92" width="12" height="62"/><g class="slide" style="--dx:0px;--dy:-38px"><circle class="t" cx="212" cy="138" r="14"/></g><rect class="k" x="40" y="168" width="28" height="14"/><rect class="k" x="162" y="168" width="28" height="14"/></svg></div><article class="cm-plate">
+      <h3 class="cm-hand cm-title">AI setup for one task</h3>
       <p>Pick the task that eats the most of your week. An AI tool is set up to take the first pass
         at it, on accounts in your name, with a written guide to keep.</p>
-      <p class="ex">For example: a restaurant gets a draft reply for every reservation or catering
+      <p class="example">For example: a restaurant gets a draft reply for every reservation or catering
         inquiry, and the manager reads it and sends it.</p>
-      <p><span class="k">Cost</span><span class="price">$295</span></p>
-    </div>
-
-    <div class="svc" id="agent">
-      <h3>Custom AI agent</h3>
+      </article><div class="cm-plate cost" data-body="butter"><p class="label">Cost</p><p class="price cm-hand">$295</p></div></div><div class="cm-bench svc cm-run" id="agent"><div class="cm-plate machine"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a three-step track. The ball passes every step, then waits at a gate"><g class="feed"></g><rect class="k" x="10" y="92" width="10" height="46"/><g class="slide" style="--dx:146px;transition-duration:900ms;transition-timing-function:var(--ease-roll)"><circle class="b" cx="36" cy="122" r="16"/></g><path class="s" d="M54 138V70h38v68h-8V96H62v42z"/><g transform="rotate(5 119 100)"><path class="p" d="M100 138V70h38v68h-8V96h-22v42z"/></g><path class="s" d="M146 138V70h38v68h-8V96h-22v42z"/><rect class="k" x="206" y="66" width="12" height="72"/><circle class="t" cx="212" cy="58" r="15"/><rect class="k" x="0" y="138" width="240" height="12"/><g class="roll" style="transform-origin:50px 171px"><path class="p" d="M29 171a21 21 0 0 0 42 0z"/><path class="k" d="M29 171a21 21 0 0 1 42 0z"/><circle class="w" cx="50" cy="171" r="6"/></g><g class="roll" style="transform-origin:120px 171px"><path class="p" d="M99 171a21 21 0 0 0 42 0z"/><path class="k" d="M99 171a21 21 0 0 1 42 0z"/><circle class="w" cx="120" cy="171" r="6"/></g><g class="roll" style="transform-origin:190px 171px"><path class="p" d="M169 171a21 21 0 0 0 42 0z"/><path class="k" d="M169 171a21 21 0 0 1 42 0z"/><circle class="w" cx="190" cy="171" r="6"/></g></svg></div><article class="cm-plate">
+      <h3 class="cm-hand cm-title">Custom AI agent</h3>
       <p>An agent is an AI helper that works through several steps in a row, then waits for your
         okay before anything goes out. Each one is built for a single job and tested on your own
         examples.</p>
-      <p class="ex">For example: a lawn care company's agent logs each quote request, prices it from
+      <p class="example">For example: a lawn care company's agent logs each quote request, prices it from
         the company's rates, and drafts the quote email for the owner to send.</p>
-      <p><span class="k">Cost</span><span class="price">$495</span></p>
-    </div>
-
-    <div class="svc" id="app">
-      <h3>Simple custom app or tool</h3>
+      </article><div class="cm-plate cost" data-body="butter"><p class="label">Cost</p><p class="price cm-hand">$495</p></div></div><div class="cm-bench svc cm-run" id="app"><div class="cm-plate machine"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a schedule board with sliding blocks"><g class="feed"></g><rect class="k" x="48" y="152" width="12" height="36"/><rect class="k" x="180" y="152" width="12" height="36"/><rect class="p" x="70" y="18" width="100" height="18"/><rect class="s" x="14" y="32" width="212" height="126"/><rect class="w" x="28" y="46" width="184" height="22"/><rect class="w" x="28" y="76" width="184" height="22"/><rect class="k" x="28" y="122" width="184" height="8"/><g class="slide" style="--dx:64px"><rect class="b" x="34" y="49" width="50" height="16"/></g><rect class="p" x="158" y="49" width="48" height="16"/><g class="slide" style="--dx:-44px;transition-delay:90ms"><g transform="rotate(-5 152 87)"><rect class="b" x="128" y="79" width="48" height="16"/></g></g><rect class="p" x="34" y="79" width="40" height="16"/><g class="slide" style="--dx:112px"><circle class="t" cx="56" cy="126" r="15"/></g><rect class="k" x="34" y="184" width="172" height="10"/></svg></div><article class="cm-plate">
+      <h3 class="cm-hand cm-title">Simple custom app or tool</h3>
       <p>A simple web page or spreadsheet built around the way your business already runs, set up
         where you and your crew can reach it.</p>
-      <p class="ex">For example: a cleaning company gets a one-page schedule board showing which crew
+      <p class="example">For example: a cleaning company gets a one-page schedule board showing which crew
         is at which house, and when.</p>
-      <p><span class="k">Cost</span><span class="price">$495</span></p>
-    </div>
-
-    <div class="svc" id="coaching">
-      <h3>Coaching for individuals or teams</h3>
+      </article><div class="cm-plate cost" data-body="butter"><p class="label">Cost</p><p class="price cm-hand">$495</p></div></div><div class="cm-bench svc cm-run" id="coaching"><div class="cm-plate machine"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: two wheels on one belt. Turn one and the other follows"><g class="feed"></g><rect class="k" x="70" y="112" width="14" height="62"/><g transform="rotate(6 184 140)"><rect class="k" x="177" y="112" width="14" height="62"/></g><path class="k" d="M77 36L188 78A34 34 0 0 1 188 146L77 164A64 64 0 0 1 77 36z"/><path class="w" d="M80 47L186 87A25 25 0 0 1 186 137L80 154A54 54 0 0 1 80 47z"/><g class="roll" style="transform-origin:184px 112px"><path class="s" d="M160 112a24 24 0 0 0 48 0z"/><path class="b" d="M160 112a24 24 0 0 1 48 0z"/><circle class="w" cx="184" cy="112" r="6"/></g><g class="turn" style="transform-origin:77px 100px"><path class="p" d="M27 100a50 50 0 0 0 100 0z"/><path class="s" d="M27 100a50 50 0 0 1 100 0z"/><path class="arm" d="M77 100L52 76" fill="none"/><circle class="t" cx="50" cy="74" r="13"/></g><circle class="k" cx="77" cy="100" r="8"/><rect class="k" x="20" y="172" width="200" height="14"/></svg></div><article class="cm-plate">
+      <h3 class="cm-hand cm-title">Coaching for individuals or teams</h3>
       <p>Hands-on sessions for you or your staff, in person or online. Practice on your real work
         until your team can run it on its own.</p>
-      <p class="ex">For example: a shop manager learns to turn weekly sales numbers into a reorder
+      <p class="example">For example: a shop manager learns to turn weekly sales numbers into a reorder
         list in one session.</p>
-      <p><span class="k">Cost</span><span class="price">$150 per hour</span></p>
-    </div>
-
-    <div class="svc" id="workshop">
-      <h3>Private team workshop</h3>
+      </article><div class="cm-plate cost" data-body="butter"><p class="label">Cost</p><p class="price cm-hand">$150 <small>per hour</small></p></div></div><div class="cm-bench svc cm-run" id="workshop"><div class="cm-plate machine"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a row of hanging chimes. Press the knob and the whole row plays"><g class="feed"></g><g class="push"><rect class="k" x="113" y="8" width="14" height="30"/><circle class="t" cx="120" cy="12" r="14"/></g><rect class="k" x="14" y="40" width="14" height="132"/><rect class="k" x="212" y="40" width="14" height="132"/><g class="press"><rect class="p" x="38" y="50" width="28" height="104"/></g><g class="press" style="animation-delay:200ms"><rect class="b" x="72" y="50" width="28" height="88"/></g><g class="press" style="animation-delay:280ms"><g transform="rotate(-5 120 54)"><rect class="p" x="106" y="50" width="28" height="72"/></g></g><g class="press" style="animation-delay:360ms"><rect class="b" x="140" y="50" width="28" height="58"/></g><g class="press" style="animation-delay:440ms"><rect class="p" x="174" y="50" width="28" height="44"/></g><rect class="s" x="4" y="32" width="232" height="30"/><rect class="k" x="0" y="172" width="240" height="14"/></svg></div><article class="cm-plate">
+      <h3 class="cm-hand cm-title">Private team workshop</h3>
       <p>A hands-on session for your staff, built around the work your team does every day. Choose
         one of the workshops below, or ask for one built around your team.</p>
-      <p class="ex">For example: a landscaping company's office staff learn to answer quote requests
+      <p class="example">For example: a landscaping company's office staff learn to answer quote requests
         faster before the spring rush.</p>
-      <p><span class="k">Cost</span><span class="price">$795</span></p>
-    </div>
-  </section>
-
-  <section id="workshops">
-    <h2>Workshops</h2>
+      </article><div class="cm-plate cost" data-body="butter"><p class="label">Cost</p><p class="price cm-hand">$795</p></div></div></section>
+<section class="sec" id="workshops"><h2 class="cm-hand cm-title">Workshops</h2><div class="prose">
     <p>Every workshop is hands-on, with practice on made-up examples, so nobody brings real
       customer information. The habits it teaches, like what to leave out and how to check a draft,
       still work after a tool changes its menus.</p>
-    <ul class="cards two">
-      <li>
-        <h3>AI Fluency (AI 101)</h3>
+    </div><div class="cm-bench two"><article class="cm-plate full" data-body=spruce>
+        <h3 class="cm-hand cm-heading">AI Fluency (AI 101)</h3>
         <p>A first look at AI chat tools for people new to them: what they do well,
           where they get things wrong, and how to ask for a first draft worth editing. Everyone
           leaves with one real task of their own, written down, with a next step.</p>
-      </li>
-      <li>
-        <h3>Agent Deployment for Small Businesses</h3>
+      </article><article class="cm-plate">
+        <h3 class="cm-hand cm-heading">Agent Deployment for Small Businesses</h3>
         <p>How agents work and how to pick a good first job for one: a task with clear steps and
           a clear point for a person to check. You map a task step by step, decide where that
           check goes, and walk through running, checking and switching off an agent.</p>
-      </li>
-      <li>
-        <h3>Writing in Your Own Voice with AI</h3>
+      </article><article class="cm-plate">
+        <h3 class="cm-hand cm-heading">Writing in Your Own Voice with AI</h3>
         <p>Turning rough notes into customer emails, posts and service descriptions that still
           sound like your business. You build a short "how we write" page and practice editing AI
           drafts until they read like your own writing.</p>
-      </li>
-      <li>
-        <h3>Getting Found Online</h3>
+      </article><article class="cm-plate">
+        <h3 class="cm-hand cm-heading">Getting Found Online</h3>
         <p>Getting your map listing, hours and photos right, keeping your other listings in step,
           and replying to reviews kindly. AI helps with the first draft of descriptions and
           replies, and you post them.</p>
-      </li>
-      <li>
-        <h3>AI for Nonprofits: Grants and Funder Reports</h3>
+      </article><article class="cm-plate">
+        <h3 class="cm-hand cm-heading">AI for Nonprofits: Grants and Funder Reports</h3>
         <p>Building a file of your program facts and using it to draft grant paragraphs and report
           sections. You practice checking every draft against the funder's guidelines and your own
           numbers.</p>
-      </li>
-      <li>
-        <h3>Answering Customers Faster</h3>
+      </article><article class="cm-plate">
+        <h3 class="cm-hand cm-heading">Answering Customers Faster</h3>
         <p>Saved replies, an answer sheet for common questions, and booking pages that do some of
           the back-and-forth for you. You leave with a few replies ready to use in your own
           voice.</p>
-      </li>
-      <li>
-        <h3>Training Staff with SOPs and Written Guides</h3>
+      </article><article class="cm-plate">
+        <h3 class="cm-hand cm-heading">Training Staff with SOPs and Written Guides</h3>
         <p>Getting what's in the owner's head onto paper as SOPs (standard operating procedures)
           that new staff can follow. Talk through a task, and AI shapes it into a step-by-step SOP.
           A video of someone doing the work can be turned into a written SOP automatically. You
           practice testing each SOP with someone new.</p>
-      </li>
-    </ul>
+      </article></div><div class="prose">
     <p>A workshop can be booked for your business, your staff or a community group.</p>
-    <p><a class="cta quiet" href="/workflow/estimate/">Book online</a></p>
-  </section>
-
-  <section id="scholarships">
-    <div class="note">
-      <p style="margin:0">Scholarships and pro bono demonstrations are available for nonprofits and
-        community organizations. <a href="mailto:cato@catocaolan.com?subject=Workflow%20scholarship%20or%20demonstration">Ask
-        by email</a>.</p>
-    </div>
-  </section>
-
-</div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-  </div>
-</footer>
-
-</body>
-</html>
+    <p><a class="cm-handle" href="/workflow/estimate/">Book online</a></p>
+  </div></section>
+<section class="sec" id="scholarships"><div class="cm-bench note"><div class="cm-plate cm-run center" data-body="bubblegum"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a desk bell"><g class="feed"></g><g class="pop" style="transform-origin:120px 140px"><path class="b" d="M18 92a106 106 0 0 1 36-52l14 18a84 84 0 0 0-28 42z"/><path class="b" d="M222 92a106 106 0 0 0-36-52l-14 18a84 84 0 0 1 28 42z"/></g><g class="push"><g transform="rotate(7 120 72)"><rect class="k" x="113" y="42" width="14" height="30"/><circle class="t" cx="120" cy="38" r="14"/></g></g><g><path class="s" d="M44 148a76 80 0 0 1 152 0z"/><path class="w" d="M66 136a54 56 0 0 1 34-44l5 11a42 44 0 0 0-26 33z"/></g><rect class="k" x="28" y="148" width="184" height="20"/><rect class="k" x="48" y="168" width="32" height="16"/><rect class="k" x="160" y="168" width="32" height="16"/></svg></div><div class="cm-plate center"><p class="lede">Scholarships and pro bono demonstrations are available for nonprofits and
+        community organizations. <a class="cm-link" href="mailto:cato@catocaolan.com?subject=Workflow%20scholarship%20or%20demonstration">Ask
+        by email</a>.</p></div></div></section></main>
+<footer><p>Workflow is the AI service of Caolan McArthur &middot; <a class="cm-link" href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p></footer>
+</body></html>

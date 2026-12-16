@@ -1,93 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About &middot; Workflow</title>
 <meta name="description" content="About Workflow: background, what's been shipped, and demos to try.">
-<!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
-     Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css">
-<style>
-  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
-  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
-  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  header.wf .brand a{color:var(--ink);text-decoration:none}
-  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
-    border-radius:4px;margin-right:.32em;vertical-align:.06em}
-  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
-  header.wf .meta{margin:0 0 .15rem}
-  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
-  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
-  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
-  nav.site a.navbtn:hover{background:#163a31;color:#fff}
-  nav.site a.navbtn[aria-current="page"]{color:#fff}
-  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
-  .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
-    border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:2rem;
-    font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
-  .steps strong{display:block;color:var(--ink);font-size:1.1rem}
-  .facts{padding-left:1.2rem;color:var(--soft)}
-  .facts li{margin-bottom:.45rem}
-  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
-    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
-  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
-  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
-  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
-  .cards p{font-size:1.02rem;margin:0 0 .4rem}
-  .cards p:last-child{margin-bottom:0}
-  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
-  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
-  .bigcta p{margin:0}
-  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
-  .svc:last-of-type{border-bottom:none}
-  .svc p{margin:0 0 .5rem}
-  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
-  .soon{border-style:dashed !important;background:transparent !important}
-  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
-    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
-  .shot{margin:0 0 1.4rem}
-  .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
-  .shot figcaption{color:var(--soft);font-size:.95rem;margin-top:.4rem}
-
-</style>
-</head>
-<body>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="wf">
-  <div class="wrap brandrow">
-    <div>
-      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
-      <p class="brand"><a href="/workflow/">Workflow</a></p>
-      <p class="role">Automate your busywork and get your week back.</p>
-    </div>
-    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-  </div>
-</header>
-
-<nav class="site" aria-label="Workflow">
-  <div class="wrap">
-    <ul>
-      <li><a href="/workflow/">Home</a></li>
-      <li><a href="/workflow/services/">Services</a></li>
-      <li><a aria-current="page" href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
-    </ul>
-  </div>
-</nav>
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f5a4a'/%3E%3Cpath d='M6 9l5 14 5-11 5 11 5-14' fill='none' stroke='%23f6fbfd' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/workflow.css">
+<script src="/assets/components.js" defer></script><script src="/assets/workflow.js" defer></script></head>
+<body class="cm"><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="name cm-hand" href="/workflow/">Workflow</a>
+<nav class="cm-rail" aria-label="Workflow" style="--n:3;--at:2"><a href="/workflow/">Home</a><a href="/workflow/services/">Services</a><a href="/workflow/about/" aria-current=page>About</a><i></i></nav>
+<a class="cm-handle" href="/workflow/estimate/">Get an Instant Estimate</a></header>
 <main id="main">
-<div class="wrap">
-<h1 class="ptitle">About</h1>
-
-  <section id="overview">
+<section class="sec" id="overview"><h1 class="cm-hand cm-title">About</h1><div class="prose">
     <p class="lede">Workflow is run by Caolan McArthur, with more than twenty years of operations
       and quality assurance work across manufacturing, hotels, retail, customer service, food
       service, film and television, and a game studio.</p>
@@ -101,81 +25,53 @@
       where the work stalls, build a system around it, and put a check in place before anything
       goes out. Every AI tool Workflow builds starts there, customized to the way a specific
       business operates.</p>
-  </section>
-
-  <section id="shipped">
-    <h2>What's been shipped</h2>
-    <!-- SHIPPED: more items coming from Caolan's questionnaire -->
-    <ul class="cards">
-      <li>
-        <h3>Thirteen mobile games</h3>
+  </div></section>
+<section class="sec" id="shipped"><h2 class="cm-hand cm-title">What's been shipped</h2><div class="cm-bench three"><article class="cm-plate cm-run wide" data-body="bubblegum"><div class="side"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a handheld game"><g class="press"><g transform="rotate(-5 56 44)"><rect class="b" x="32" y="34" width="48" height="26"/></g></g><g class="press late"><rect class="b" x="160" y="34" width="48" height="26"/></g><rect class="s" x="12" y="50" width="216" height="112"/><rect class="k" x="78" y="62" width="84" height="88"/><rect class="w" x="86" y="70" width="68" height="72"/><rect class="s" x="104" y="126" width="32" height="7"/><g class="slide" style="--dx:-18px;--dy:22px"><circle class="b" cx="132" cy="88" r="9"/></g><circle class="k" cx="45" cy="96" r="23"/><g class="slide" style="--dx:9px"><circle class="t" cx="45" cy="96" r="14"/></g><circle class="b" cx="206" cy="86" r="10"/><circle class="b" cx="184" cy="108" r="10"/><rect class="k" x="28" y="136" width="34" height="7"/></svg><div>
+        <h3 class="cm-hand cm-title">Thirteen mobile games</h3>
         <p>Party and card games, designed, built and shipped with a team of AI agents he designed
           and directed, with a review step that checked every release before it reached players.
           All thirteen are live on iOS.</p>
-      </li>
-      <li>
-        <h3>Work Tracker</h3>
+      </div></div></article><article class="cm-plate cm-run"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a switchboard. Pull the lever and the lamps come on"><rect class="k" x="28" y="168" width="184" height="16"/><g transform="rotate(-4 120 44)"><rect class="p" x="58" y="36" width="124" height="30"/></g><rect class="s" x="40" y="52" width="160" height="116"/><rect class="k" x="56" y="70" width="84" height="80"/><g class="pop" style="transform-origin:78px 92px"><circle class="b" cx="78" cy="92" r="13"/></g><g class="pop" style="transform-origin:118px 92px"><circle class="b" cx="118" cy="92" r="13"/></g><g class="pop" style="transform-origin:78px 130px"><circle class="b" cx="78" cy="130" r="13"/></g><circle class="w" cx="118" cy="130" r="13"/><rect class="k" x="158" y="70" width="24" height="80"/><g class="slide" style="--dx:0px;--dy:42px"><circle class="t" cx="170" cy="88" r="15"/></g></svg>
+        <h3 class="cm-hand cm-heading">Orchestration Starter Kit</h3>
+        <p>An AI orchestration training course, written and taught to university staff.</p>
+      </article><article class="cm-plate full"><div class="tracker"><div>
+        <h3 class="cm-hand cm-title">Work Tracker</h3>
         <p>A ticket board and timesheet built for a working professional. AI adds tickets and logs
           time from plain-language requests.</p>
-        <figure class="shot" style="margin:.6rem 0 0">
+        </div><figure class="shot">
           <img src="/workflow/img/tracker-board.png" width="1400" height="900" loading="lazy"
             alt="Work Tracker board: To Do, In Progress, Blocked and Done columns of ticket cards, each with a priority and a due date.">
           <figcaption>The Work Tracker board, shown with made-up sample data.</figcaption>
-        </figure>
-      </li>
-      <li>
-        <h3>Orchestration Starter Kit</h3>
-        <p>An AI orchestration training course, written and taught to university staff.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="demos">
-    <h2>Tour our demos</h2>
+        </figure></div></article></div></section>
+<section class="sec" id="demos"><h2 class="cm-hand cm-title">Tour our demos</h2><div class="prose">
     <p>These are sample projects that show the kind of tools Workflow builds. All data in them is
       placeholder, not live data.</p>
-    <ul class="cards two">
-      <li>
-        <figure class="shot" style="margin:0 0 .8rem">
-          <a href="/workflow/demos/booking-reply/"><img src="/workflow/img/demo-booking-reply.png" width="1400" height="900" loading="lazy"
-            alt="Booking reply drafter demo: a business picker, a customer message and a draft reply."></a>
-        </figure>
-        <h3>Booking reply drafter</h3>
+    </div><div class="cm-bench demos"><article class="cm-plate full"><div class="tracker"><div>
+        <h3 class="cm-hand cm-title">Booking reply drafter</h3>
         <p>Pick a business and a customer message, and see the kind of reply draft that comes back
           to read and send.</p>
-        <p><a href="/workflow/demos/booking-reply/">Try the booking reply demo</a></p>
-      </li>
-      <li>
-        <figure class="shot" style="margin:0 0 .8rem">
+        <p><a class="cm-link" href="/workflow/demos/booking-reply/">Try the booking reply demo</a></p>
+      </div><figure class="shot">
+          <a href="/workflow/demos/booking-reply/"><img src="/workflow/img/demo-booking-reply.png" width="1400" height="900" loading="lazy"
+            alt="Booking reply drafter demo: a business picker, a customer message and a draft reply."></a>
+        </figure></div></article><article class="cm-plate">
+        <figure class="shot">
           <a href="/workflow/demos/sop-builder/"><img src="/workflow/img/demo-sop-builder.png" width="1400" height="900" loading="lazy"
             alt="SOP builder demo: an owner's spoken walkthrough of a task and a button to turn it into an SOP."></a>
         </figure>
-        <h3>SOP builder</h3>
+        <h3 class="cm-hand cm-heading">SOP builder</h3>
         <p>Read an owner's spoken walkthrough of a job, and see it turned into a written SOP for
           new staff.</p>
-        <p><a href="/workflow/demos/sop-builder/">Try the SOP builder demo</a></p>
-      </li>
-      <li>
-        <figure class="shot" style="margin:0 0 .8rem">
+        <p><a class="cm-link" href="/workflow/demos/sop-builder/">Try the SOP builder demo</a></p>
+      </article><article class="cm-plate">
+        <figure class="shot">
           <a href="/workflow/demos/quote-builder/"><img src="/workflow/img/demo-quote-builder.png" width="1400" height="900" loading="lazy"
             alt="Job quote builder demo: lawn size, garden beds and a list of lawn care services to pick from."></a>
         </figure>
-        <h3>Job quote builder</h3>
+        <h3 class="cm-hand cm-heading">Job quote builder</h3>
         <p>Pick a few lawn care services and property details, and see an itemized customer quote
           draft.</p>
-        <p><a href="/workflow/demos/quote-builder/">Try the quote builder demo</a></p>
-      </li>
-    </ul>
-  </section>
-
-</div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-  </div>
-</footer>
-
-</body>
-</html>
+        <p><a class="cm-link" href="/workflow/demos/quote-builder/">Try the quote builder demo</a></p>
+      </article></div></section></main>
+<footer><p>Workflow is the AI service of Caolan McArthur &middot; <a class="cm-link" href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p></footer>
+</body></html>

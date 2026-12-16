@@ -1,153 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workflow</title>
 <meta name="description" content="Workflow sets up AI tools, agents, simple apps and coaching for growing small businesses, in person or online.">
-<!-- DRAFT: unlinked from the home page and kept out of search until Caolan has read it.
-     Remove the robots line below (and the Disallow in /robots.txt) to publish. -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4f43'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css">
-<style>
-  header.wf{padding:2.2rem 0 1.5rem;border-top:6px solid var(--accent);border-bottom:3px solid var(--ink)}
-  header.wf .brandrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
-  header.wf .brand{font-size:2.5rem;line-height:1;margin:0 0 .5rem;font-weight:700;letter-spacing:-.025em;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-  header.wf .brand a{color:var(--ink);text-decoration:none}
-  header.wf .brand a::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--accent);
-    border-radius:4px;margin-right:.32em;vertical-align:.06em}
-  header.wf .role{font-size:1.15rem;margin:0;color:var(--soft)}
-  header.wf .meta{margin:0 0 .15rem}
-  h1.ptitle{font-size:2.2rem;margin:0 0 1.6rem}
-  .ex{font-size:.98rem;color:var(--faint);font-style:italic}
-  nav.site a.navbtn{background:var(--accent);color:#fff;padding:.35rem .85rem;border-radius:5px;font-weight:600}
-  nav.site a.navbtn:hover{background:#163a31;color:#fff}
-  nav.site a.navbtn[aria-current="page"]{color:#fff}
-  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1.5rem}
-  .steps li{counter-increment:s;position:relative;padding:0 0 1.2rem 3rem}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2rem;height:2rem;
-    border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:2rem;
-    font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem}
-  .steps strong{display:block;color:var(--ink);font-size:1.1rem}
-  .facts{padding-left:1.2rem;color:var(--soft)}
-  .facts li{margin-bottom:.45rem}
-  .k{display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.78rem;
-    text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent);margin-top:.5rem}
-  .cards{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
-  @media (min-width:44rem){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .cards > li{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1rem 1.1rem}
-  .cards h3{font-size:1.15rem;margin:0 0 .3rem}
-  .cards p{font-size:1.02rem;margin:0 0 .4rem}
-  .cards p:last-child{margin-bottom:0}
-  .bigcta{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1.6rem 1.2rem;text-align:center}
-  .bigcta .cta{font-size:1.15rem;padding:.9rem 1.5rem;margin:0 0 .7rem}
-  .bigcta p{margin:0}
-  .svc{border-bottom:1px solid var(--line);padding:0 0 1.4rem;margin:0 0 1.6rem}
-  .svc:last-of-type{border-bottom:none}
-  .svc p{margin:0 0 .5rem}
-  .price{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700;color:var(--ink)}
-  .soon{border-style:dashed !important;background:transparent !important}
-  .demo-flag{display:inline-block;background:#fff4e5;border:1px solid #e3c08f;color:#5c3a10;border-radius:5px;
-    padding:.35rem .7rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.92rem}
-  .shot{margin:0 0 1.4rem}
-  .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
-  .shot figcaption{color:var(--soft);font-size:.95rem;margin-top:.4rem}
-
-</style>
-</head>
-<body>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="wf">
-  <div class="wrap brandrow">
-    <div>
-      <!-- LOGO: Caolan is making a logo; replace this wordmark -->
-      <h1 class="brand"><a href="/workflow/">Workflow</a></h1>
-      <p class="role">Automate your busywork and get your week back.</p>
-    </div>
-    <p class="meta sans"><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-  </div>
-</header>
-
-<nav class="site" aria-label="Workflow">
-  <div class="wrap">
-    <ul>
-      <li><a aria-current="page" href="/workflow/">Home</a></li>
-      <li><a href="/workflow/services/">Services</a></li>
-      <li><a href="/workflow/about/">About</a></li>
-      <li><a class="navbtn" href="/workflow/estimate/">Get an Instant Estimate</a></li>
-    </ul>
-  </div>
-</nav>
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f5a4a'/%3E%3Cpath d='M6 9l5 14 5-11 5 11 5-14' fill='none' stroke='%23f6fbfd' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/components.css"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/workflow.css">
+<script src="/assets/components.js" defer></script><script src="/assets/workflow.js" defer></script></head>
+<body class="cm"><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="name cm-hand" href="/workflow/">Workflow</a>
+<nav class="cm-rail" aria-label="Workflow" style="--n:3;--at:0"><a href="/workflow/" aria-current=page>Home</a><a href="/workflow/services/">Services</a><a href="/workflow/about/">About</a><i></i></nav>
+<a class="cm-handle" href="/workflow/estimate/">Get an Instant Estimate</a></header>
 <main id="main">
-<div class="wrap">
-
-  <section id="offer">
-    <p class="lede">There are many different AI solutions for the problems that slow a growing
+<section class="hero cm-run"><div><h1 class="cm-hand cm-display">Automate your busywork and get your week back.</h1><p class="lede">There are many different AI solutions for the problems that slow a growing
       business: the phone calls, the quotes, the scheduling, the paperwork. Workflow finds the right
       ones for your business and sets them up with you, in person or online, from ready-made AI
       setups and custom agents to simple custom apps, coaching and team workshops. No AI experience
-      needed.</p>
-    <p><a class="cta quiet" href="/workflow/services/">See the services</a></p>
-  </section>
-
-  <section id="roadblocks">
-    <h2>Common roadblocks</h2>
-    <ul class="cards two">
-      <li>
-        <h3>The phone never stops</h3>
+      needed.</p><p class="row"><a class="cm-handle" href="/workflow/estimate/">Get an Instant Estimate</a><a class="cm-link" href="/workflow/services/">See the services</a></p></div><div class="stage"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: five shutters, one for each workday. Pull the lever and they open"><g class="feed"></g><defs><clipPath id="wk"><path d="M20 46h28v84h-28zM54 46h28v84h-28zM88 46h28v84h-28zM122 46h28v84h-28zM156 46h28v84h-28z"/></clipPath></defs><rect class="p" x="30" y="16" width="144" height="14"/><rect class="s" x="8" y="30" width="188" height="122"/><rect class="k" x="196" y="40" width="30" height="112"/><path class="b" d="M20 46h28v84h-28zM54 46h28v84h-28zM88 46h28v84h-28zM122 46h28v84h-28zM156 46h28v84h-28z"/><g clip-path="url(#wk)"><g class="slide" style="--dx:0px;--dy:-70px"><path class="p" d="M20 46h28v84h-28z"/><path class="k" d="M20 122h28v8h-28z"/></g><g class="slide" style="--dx:0px;--dy:-70px;transition-delay:60ms"><path class="p" d="M54 46h28v84h-28z"/><path class="k" d="M54 122h28v8h-28z"/></g><g class="slide" style="--dx:0px;--dy:-70px;transition-delay:120ms"><path class="p" d="M88 46h28v84h-28z"/><path class="k" d="M88 122h28v8h-28z"/></g><g class="slide" style="--dx:0px;--dy:-70px;transition-delay:180ms"><g transform="rotate(7 136 88)"><path class="p" d="M116 34h40v84h-40z"/><path class="k" d="M116 110h40v8h-40z"/></g></g><g class="slide" style="--dx:0px;--dy:-70px;transition-delay:240ms"><path class="p" d="M156 46h28v84h-28z"/><path class="k" d="M156 122h28v8h-28z"/></g></g><rect class="w" x="207" y="54" width="8" height="84"/><g class="slide" style="--dx:0px;--dy:62px"><circle class="t" cx="211" cy="64" r="14"/></g><rect class="k" x="0" y="152" width="240" height="14"/><rect class="p" x="24" y="166" width="32" height="18"/><rect class="p" x="184" y="166" width="32" height="18"/></svg></div></section>
+<section class="sec" id="roadblocks"><h2 class="cm-hand cm-title">Common roadblocks</h2><div class="cm-bench three jobs"><article class="cm-plate cm-run wide" data-body="bubblegum"><div class="side"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a desk telephone"><g class="feed"></g><g class="pop" style="transform-origin:120px 90px"><path class="b" d="M10 78a112 112 0 0 1 34-52l13 16a92 92 0 0 0-27 43z"/><path class="b" d="M230 78a112 112 0 0 0-34-52l-13 16a92 92 0 0 1 27 43z"/></g><rect class="k" x="84" y="66" width="12" height="32"/><rect class="k" x="144" y="66" width="12" height="32"/><g class="slide" style="--dx:0px;--dy:-16px"><g transform="rotate(-5 120 62)"><rect class="p" x="52" y="48" width="136" height="20"/><rect class="p" x="44" y="48" width="36" height="36"/><rect class="p" x="160" y="48" width="36" height="36"/></g></g><path class="s" d="M66 92h108l28 80H38z"/><circle class="w" cx="120" cy="132" r="32"/><g class="turn" style="transform-origin:120px 132px"><circle class="k" cx="120" cy="111" r="5"/><circle class="k" cx="102" cy="121" r="5"/><circle class="k" cx="102" cy="143" r="5"/><circle class="k" cx="120" cy="153" r="5"/><circle class="t" cx="140" cy="120" r="11"/></g><circle class="k" cx="120" cy="132" r="7"/><rect class="k" x="28" y="172" width="184" height="14"/></svg><div><h3 class="cm-hand cm-title">The phone never stops</h3>
         <p>An answer sheet in your words, and AI that drafts a reply to every routine question.</p>
-        <p class="ex">A restaurant answers catering questions in seconds.</p>
-      </li>
-      <li>
-        <h3>Quotes eat your evenings</h3>
+        <p class="example">A restaurant answers catering questions in seconds.</p>
+      </div></div></article><article class="cm-plate cm-run"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a cash register. Turn the crank and the price comes up"><g class="feed"></g><g class="slide" style="--dx:0px;--dy:-30px"><g transform="rotate(5 98 52)"><rect class="b" x="62" y="38" width="72" height="76"/><rect class="k" x="74" y="48" width="48" height="7"/></g></g><rect class="p" x="44" y="66" width="108" height="26"/><path class="s" d="M44 92h108l26 52H24z"/><rect class="w" x="52" y="102" width="20" height="11"/><rect class="w" x="80" y="102" width="20" height="11"/><rect class="w" x="108" y="102" width="20" height="11"/><rect class="w" x="46" y="122" width="22" height="11"/><rect class="w" x="78" y="122" width="22" height="11"/><rect class="w" x="110" y="122" width="22" height="11"/><rect class="k" x="16" y="144" width="170" height="38"/><g class="slide" style="--dx:0px;--dy:5px"><rect class="p" x="28" y="152" width="146" height="22"/><rect class="k" x="88" y="160" width="26" height="6"/></g><rect class="k" x="172" y="112" width="26" height="12"/><g class="turn" style="transform-origin:200px 118px"><path class="arm" d="M200 118V86" fill="none"/><circle class="t" cx="200" cy="82" r="13"/></g><circle class="k" cx="200" cy="118" r="9"/></svg><h3 class="cm-hand cm-heading">Quotes eat your evenings</h3>
         <p>Pick the services, and the quote is priced and written for you to check and send.</p>
-        <p class="ex">A lawn care owner sends spring quotes from the truck.</p>
-      </li>
-      <li>
-        <h3>Scheduling and no-shows</h3>
+        <p class="example">A lawn care owner sends spring quotes from the truck.</p>
+      </article><article class="cm-plate cm-run"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: an alarm clock that sends a reminder"><g class="feed"></g><g class="slide" style="--dx:38px"><rect class="b" x="134" y="104" width="62" height="38"/><rect class="k" x="172" y="114" width="16" height="6"/><rect class="k" x="172" y="126" width="16" height="6"/></g><g class="press"><g transform="rotate(-7 74 44)"><path class="p" d="M48 52a26 26 0 0 1 52 0z"/></g></g><g class="press late"><path class="p" d="M124 52a26 26 0 0 1 52 0z"/></g><rect class="k" x="106" y="34" width="12" height="22"/><rect class="s" x="46" y="52" width="132" height="116"/><circle class="w" cx="112" cy="110" r="46"/><rect class="k" x="109" y="68" width="6" height="11"/><rect class="k" x="109" y="141" width="6" height="11"/><rect class="k" x="70" y="107" width="11" height="6"/><rect class="k" x="143" y="107" width="11" height="6"/><g class="turn" style="transform-origin:112px 110px"><path class="arm" d="M112 110L130 92" fill="none"/><circle class="t" cx="133" cy="89" r="11"/></g><circle class="k" cx="112" cy="110" r="7"/><rect class="k" x="60" y="168" width="20" height="18"/><rect class="k" x="144" y="168" width="20" height="18"/></svg><h3 class="cm-hand cm-heading">Scheduling and no-shows</h3>
         <p>Customers book open times on their own, and reminders go out automatically.</p>
-        <p class="ex">A cleaning company stops losing mornings to missed visits.</p>
-      </li>
-      <li>
-        <h3>Training every new hire by hand</h3>
+        <p class="example">A cleaning company stops losing mornings to missed visits.</p>
+      </article><article class="cm-plate cm-run wide"><div class="side"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a talking horn. Speak into it, turn the crank and a written page comes out"><g class="feed"></g><g class="slide" style="--dx:0px;--dy:-34px"><g transform="rotate(4 172 80)"><rect class="b" x="142" y="50" width="60" height="100"/><rect class="k" x="152" y="60" width="40" height="6"/><rect class="k" x="152" y="72" width="40" height="6"/><rect class="k" x="152" y="84" width="26" height="6"/></g></g><path class="p" d="M8 22L92 58V78L8 114z"/><rect class="k" x="0" y="18" width="12" height="100"/><rect class="k" x="88" y="54" width="16" height="54"/><rect class="s" x="76" y="104" width="144" height="64"/><rect class="k" x="132" y="104" width="80" height="9"/><g class="turn" style="transform-origin:112px 138px"><circle class="w" cx="112" cy="138" r="22"/><path class="arm" d="M112 138L126 126" fill="none"/><circle class="t" cx="129" cy="123" r="11"/></g><rect class="k" x="64" y="168" width="168" height="14"/></svg><div><h3 class="cm-hand cm-title">Training every new hire by hand</h3>
         <p>Walk through a job once, and AI turns it into a written SOP for every new hire.</p>
-        <p class="ex">A new line cook closes the kitchen right on night one.</p>
-      </li>
-      <li>
-        <h3>Paperwork that piles up</h3>
+        <p class="example">A new line cook closes the kitchen right on night one.</p>
+      </div></div></article><article class="cm-plate cm-run wide" data-body="butter"><div class="side"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a stamping press on a stack of papers"><g class="feed"></g><rect class="k" x="40" y="34" width="14" height="136"/><rect class="k" x="186" y="34" width="14" height="136"/><rect class="s" x="28" y="24" width="184" height="32"/><rect class="w" x="70" y="154" width="100" height="10"/><rect class="p" x="74" y="142" width="96" height="10"/><rect class="w" x="68" y="130" width="100" height="10"/><g transform="rotate(-4 120 122)"><rect class="w" x="72" y="114" width="96" height="11"/></g><g class="slide" style="--dx:0px;--dy:24px"><rect class="k" x="113" y="10" width="14" height="66"/><rect class="p" x="80" y="68" width="80" height="22"/><circle class="t" cx="120" cy="8" r="15"/></g><rect class="k" x="20" y="168" width="200" height="16"/></svg><div><h3 class="cm-hand cm-title">Paperwork that piles up</h3>
         <p>Templates for work orders, invoices and follow-ups, with the routine parts filled in.</p>
-        <p class="ex">A contractor's job notes become an invoice the same day.</p>
-      </li>
-      <li>
-        <h3>Ordering by guesswork</h3>
+        <p class="example">A contractor's job notes become an invoice the same day.</p>
+      </div></div></article><article class="cm-plate cm-run"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a dispenser. Turn the crank and the next one rolls out"><g class="feed"></g><rect class="k" x="84" y="6" width="40" height="12"/><path class="p" d="M38 120V82a66 66 0 0 1 132 0v38z"/><path class="w" d="M52 120V82a52 52 0 0 1 104 0v38z"/><circle class="b" cx="70" cy="96" r="15"/><circle class="s" cx="104" cy="97" r="15"/><circle class="b" cx="138" cy="96" r="15"/><circle class="p" cx="87" cy="69" r="15"/><circle class="b" cx="121" cy="69" r="15"/><circle class="s" cx="104" cy="43" r="13"/><g class="slide" style="--dx:62px;transition-duration:700ms;transition-timing-function:var(--ease-emerge)"><circle class="b" cx="142" cy="156" r="14"/></g><rect class="s" x="46" y="122" width="116" height="48"/><g transform="rotate(-3 104 117)"><rect class="k" x="28" y="110" width="152" height="14"/></g><rect class="k" x="138" y="136" width="24" height="34"/><g class="turn" style="transform-origin:90px 146px"><circle class="w" cx="90" cy="146" r="18"/><path class="arm" d="M90 146L102 136" fill="none"/><circle class="t" cx="105" cy="133" r="10"/></g><rect class="k" x="28" y="170" width="200" height="14"/><rect class="k" x="218" y="152" width="10" height="18"/></svg><h3 class="cm-hand cm-heading">Ordering by guesswork</h3>
         <p>A simple ordering tool that suggests amounts from last month's sales.</p>
-        <p class="ex">A busy shop reorders in minutes, and the owner makes the call.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="start">
-    <h2>Start here</h2>
-    <div class="bigcta">
-      <a class="cta" href="/workflow/estimate/">Get an Instant Estimate</a>
-      <p class="asof">Takes about a minute. Suggested services and prices appear right away, and
-        you can book a free 20-minute call from there.</p>
-    </div>
-  </section>
-
-</div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>Workflow is the AI service of Caolan McArthur &middot; <a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-  </div>
-</footer>
-
-</body>
-</html>
+        <p class="example">A busy shop reorders in minutes, and the owner makes the call.</p>
+      </article></div></section>
+<section class="sec" id="start"><div class="cm-bench two"><article class="cm-plate cm-run center bell"><svg class="cm-machine" viewBox="0 0 240 200" role="img" aria-label="Machine: a desk bell"><g class="feed"></g><g class="pop" style="transform-origin:120px 140px"><path class="b" d="M18 92a106 106 0 0 1 36-52l14 18a84 84 0 0 0-28 42z"/><path class="b" d="M222 92a106 106 0 0 0-36-52l-14 18a84 84 0 0 1 28 42z"/></g><g class="push"><g transform="rotate(7 120 72)"><rect class="k" x="113" y="42" width="14" height="30"/><circle class="t" cx="120" cy="38" r="14"/></g></g><g><path class="s" d="M44 148a76 80 0 0 1 152 0z"/><path class="w" d="M66 136a54 56 0 0 1 34-44l5 11a42 44 0 0 0-26 33z"/></g><rect class="k" x="28" y="148" width="184" height="20"/><rect class="p" x="48" y="168" width="32" height="16"/><rect class="p" x="160" y="168" width="32" height="16"/></svg></article><article class="cm-plate center"><h2 class="cm-hand cm-title">Start here</h2><p><a class="cm-handle" href="/workflow/estimate/">Get an Instant Estimate</a></p><p class="asof">Takes about a minute. Suggested services and prices appear right away, and
+        you can book a free 20-minute call from there.</p></article></div></section></main>
+<footer><p>Workflow is the AI service of Caolan McArthur &middot; <a class="cm-link" href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p></footer>
+</body></html>
