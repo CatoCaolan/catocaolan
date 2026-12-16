@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caolan McArthur — AI systems, evaluation, and games</title>
-<meta name="description" content="Operations, quality assurance and management since 2003; thirteen shipped games built end to end with an agent fleet. AI evaluation and agent systems work.">
+<meta name="description" content="I built an agent fleet that worked as a game studio. Now I build AI deployments and train people to use them.">
 <link rel="canonical" href="https://catocaolan.com/cv/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Caolan McArthur">
-<meta property="og:description" content="AI systems and evaluation. Thirteen shipped games, built end to end with an agent fleet.">
+<meta property="og:description" content="I built an agent fleet that worked as a game studio. Now I build AI deployments and train people to use them.">
 <meta property="og:url" content="https://catocaolan.com/cv/">
 <meta property="og:image" content="https://catocaolan.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,6 +17,29 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="stylesheet" href="/site.css">
+<style>
+/* this page only: the printed copy is the two-page résumé; the through-lines stay on the web */
+.note p:last-child{margin-bottom:0}
+.printonly{display:none}
+@media print{
+  body{font-size:9.6pt;line-height:1.3}
+  #throughlines,footer{display:none}
+  .printonly{display:inline}
+  section{page-break-inside:auto;margin-bottom:.55rem}
+  h2{page-break-after:avoid;margin-bottom:.35rem;padding-bottom:.2rem}
+  p{margin:0 0 .34rem}
+  .lede{font-size:10.5pt}
+  .practice li{padding:.3rem 0}
+  .practice strong{font-size:10pt;margin-bottom:0}
+  .practice span,.note,table{font-size:9.3pt}
+  .asof{font-size:8.2pt}
+  td{padding:.12rem .8rem .12rem 0}
+  td.yr{font-size:8.3pt}
+  th{font-size:7.5pt;padding-bottom:.2rem}
+  .note{padding:.4rem .7rem;margin-bottom:.5rem;border-left:2px solid #000}
+  table,.note,.practice li{page-break-inside:avoid}
+}
+</style>
 </head>
 <body>
 
@@ -56,78 +79,59 @@
 
   <section id="now">
     <h2>Now</h2>
-    <p class="lede">I build and evaluate agent systems, and I ship things. Most recently thirteen
-      games — designed, built and released end to end, with an agent fleet and no prior coding
-      background.</p>
-    <p>I came to AI systems engineering out of operations, quality assurance and management
-      going back to 2003: manufacturing lines, hotels, film, retail, food service. That
-      background is the reason I'm useful here rather than a detour on the way. Evaluating
-      whether a system actually does what it claims is the same discipline whether the output is
-      a moulded part, a hotel night audit, or an agent's answer.</p>
-    <p>Taking short contracts in agent evaluation.</p>
+    <p class="lede">In 2026 I built an agent fleet that worked as a game studio. I made testing agents, design agents, a visual design agent, sound design agents, and story, copy and project management agents, etc. The fleet covered every component part of game design, and it shipped 13 games for MapChat.</p>
+    <p>In working with my deployment, I leaned on my natural QA instincts and developed eval protocols to keep the quality of work high and auditable.</p>
+    <p>I've worked in a diverse set of fields and positions. My career has centered around being promoted into managerial roles after starting at the bottom. My predisposition toward QA allows me to identify fracture points. I use that skill to spur product development and to help team cohesion.</p>
+    <p>I'm available for full-time and contract employment.</p>
   </section>
 
   <section id="games">
     <h2>Thirteen games, shipped</h2>
-    <p>Built for MapChat and released on the iOS App Store and Google Play in 2026. Designed, built and shipped
-      end to end. Every title is public and countable.</p>
-    <ul class="games">
-      <li>Imprompto</li>
-      <li>Emoji Off</li>
-      <li>Pair Play</li>
-      <li>Trivia Night</li>
-      <li>Crowd Oracle</li>
-      <li>Spill It Out</li>
-      <li>Blackjack</li>
-      <li>Spades</li>
-      <li>Poker <span>Texas Hold&rsquo;em</span></li>
-      <li>Gin Rummy</li>
-      <li>Whist</li>
-      <li>Hearts</li>
-      <li>Same Page</li>
-    </ul>
-    <p class="note">Built with an agent fleet of <strong>seventeen named seats</strong> — a
-      floor, not a total; each seat could dispatch workers beneath it and those were never
-      counted. Two colleagues oriented me on databases, React&nbsp;Native integration and
-      serverless edge functions. I took that and built the catalogue.</p>
+    <p>I started at MapChat using AI to streamline the data collection process. Soon after, I started working on games for MapChat. I quickly worked on my understanding and ability, and learned to utilize tools not only to create my own deployment and orchestration layer, but to assist other people in making tailor-made deployments to solve their own problems.</p>
+    <p>I was able to ship 13 games focused on improving social cohesion and getting people to engage with each other face to face. The crown jewel of that is Emoji Off, and I urge anyone to download MapChat and play it with a friend. The games are part of the MapChat app, on iOS and Android, and the full list is on the <a href="/portfolio/#games">portfolio page</a>.</p>
+    <p>MapChat strives to get people to interact with each other face to face and invest more in third spaces. The games I was creating were designed to support that.</p>
+    <p>I went from somebody who understands the practice of game design without a coding background to using AI systems to ship code to a publicly available app. I was able to learn on the job quickly from my coworkers to build databases and server functions.</p>
   </section>
 
   <section id="practice">
     <h2>Areas of practice</h2>
     <ul class="practice">
-      <li><strong>Agent systems</strong><span>Designed, dispatched and coordinated a fleet of
-        seventeen named agent seats to build and ship a thirteen-title commercial catalogue end
-        to end &mdash; from concept to live release on the App Store.</span></li>
-      <li><strong>Evaluation and quality assurance</strong><span>Two industries in formal QA —
-        manufacturing and games — plus verification threads through hotel night audit. In-process
-        inspection, formal sampling against spec, adversarial review, and the discipline of not
-        trusting an instrument until you've checked what it can't see.</span></li>
-      <li><strong>Game design and direction</strong><span>Designed and directed a commercial
-        video-game catalogue end to end, from concept to live release.</span></li>
-      <li><strong>Operations and management</strong><span>Continuously since 2003. Repeatedly hired
-        at the bottom and promoted; teams from four to twenty-five; both ends of the power dynamic,
-        often simultaneously.</span></li>
-      <li><strong>Technical</strong><span>Databases &middot; React&nbsp;Native integration
-        &middot; serverless edge functions &middot; App&nbsp;Store submission.</span></li>
+      <li><strong>Deployments</strong><span>Since MapChat, I've been building AI deployments. I've built several for working professionals, including staff members at Harvard. I've been using the starter kit to walk relative novices through setting up their first deployment.</span></li>
+      <li><strong>Training</strong><span>I made the <a href="https://github.com/CatoCaolan/starter-kit">starter kit</a>, which is on my GitHub. It sets up one orchestrator, a roster of agents and a separate reviewer, with you approving every commit. I also engage frequently in informal talks and training sessions.</span></li>
+    </ul>
+    <blockquote class="note">
+      <p>Working with Caolan to learn agentic AI best practices has allowed me to take the next
+        step in my career. With his training and methods, I was able to accept the role of Senior
+        AI Program Manager at Harvard Medical School. Previously, I had limited AI understanding
+        and no experience with Agentic AI. In a month, I had built multiple projects with AI
+        Agents and had increased my own creative output considerably. Caolan is a natural teacher
+        and made the entire process fun and engaging without being overwhelming.</p>
+      <p class="asof"><strong>Jennifer Coulombe, PhD</strong><br>
+        Senior AI Program Manager<br>
+        Zitnik Lab &middot; Artificial Intelligence for Science and Medicine<br>
+        Department of Biomedical Informatics, Blavatnik Institute at Harvard Medical School</p>
+    </blockquote>
+    <ul class="practice">
+      <li><strong>Evaluation</strong><span>Using QA principles, I'm able to diagnose, reproduce, document, and debug issues that arise in agent deployments. I communicate to the user exactly what failed and how to avoid those pain points in the future.</span></li>
+      <li><strong>Process and documentation</strong><span>At the Boulderado, CinemaRaven, and Dire Wolf, I wrote documentation and SOPs for labor, service, and technical processes. Working in QA, I honed my documentation to include mechanical steps so that anyone can reproduce the intended result. I also learned Scrum and engaged with it during my time at MapChat.</span></li>
+      <li><strong>Shipped through agents</strong><span>Databases &middot; React&nbsp;Native integration &middot; serverless edge functions &middot; App&nbsp;Store submission &middot; the starter kit &middot; this website &middot; other professionals' websites &middot; agent deployments</span></li>
     </ul>
   </section>
 
   <section id="history">
     <h2>Work history</h2>
-    <p>Newest first. Back to 2003, and that is a floor &mdash; work before then
-      was informal. Roles marked <span class="nest">&#8627;</span> ran <em>concurrently</em> with
-      the job above them, so they sit under it rather than in date order.</p>
     <div class="histwrap">
     <table>
       <thead><tr><th>Role</th><th>Where</th><th>When</th></tr></thead>
       <tbody>
         <tr><td>Head of Growth and Games</td><td>MapChat</td><td class="yr">Nov 2025 – Jul 2026</td></tr>
         <tr><td>Quality Assurance Tester</td><td>Dire Wolf Digital</td><td class="yr">May 2021 – Mar 2025</td></tr>
-        <tr><td>Co-founder</td><td>Ralitan Creative</td><td class="yr">Oct 2018 – May 2021</td></tr>
-        <tr><td>Driver</td><td>Uber and Lyft</td><td class="yr">c. 2014 – 2020</td></tr>
-        <tr><td>Assistant Director</td><td>CinemaRaven</td><td class="yr">Oct 2014 – Oct 2018</td></tr>
-        <tr><td>Five positions</td><td>Hotel Boulderado</td><td class="yr">Aug 2010 – Oct 2018</td></tr>
-        <tr><td><span class="nest">&#8627;</span> Night Auditor</td><td>Hampton</td><td class="yr">Dec 2011 – Mar 2012</td></tr>
+        <tr><td>Co-founder</td><td>Ralitan Creative</td><td class="yr">Oct 2018 – present (on hiatus)</td></tr>
+        <tr><td>Desk Agent, Front Desk Manager, Bell Captain</td><td>Hotel Boulderado</td><td class="yr">c. 2012 – Oct 2018</td></tr>
+        <tr><td><span class="nest">&#8627;</span> Producer and Assistant Director</td><td>CinemaRaven</td><td class="yr">Oct 2014 – Oct 2018</td></tr>
+        <tr><td><span class="nest">&#8627;</span> Driver</td><td>Uber and Lyft</td><td class="yr">c. 2014 – 2020</td></tr>
+        <tr><td>Night Auditor</td><td>Hampton Inn</td><td class="yr">Dec 2011 – Mar 2012</td></tr>
+        <tr><td>Night Auditor</td><td>Hotel Boulderado</td><td class="yr">Aug 2010 – c. Aug 2011</td></tr>
         <tr><td>Night Supervisor</td><td>Del Taco</td><td class="yr">May 2010 – Aug 2010</td></tr>
         <tr><td>Canvasser</td><td>Grassroots Campaigns</td><td class="yr">Apr 2010 – May 2010</td></tr>
         <tr><td>Sushi Chef</td><td>The Sushi Bar</td><td class="yr">Oct 2008 – Mar 2010</td></tr>
@@ -138,41 +142,35 @@
       </tbody>
     </table>
     </div>
-    <p class="note"><strong>Hotel Boulderado — five positions across eight years.</strong>
-      Entered on night audit and rose to Front Desk Manager: night audit → front desk → Front
-      Desk Manager → Bell Captain → Front Desk Manager. The order is confirmed; the boundaries
-      between titles are not, so this prints the order and not the years.</p>
   </section>
 
   <section id="throughlines">
     <h2>Through-lines</h2>
 
     <div class="item">
-      <h3>Hired at the bottom, promoted fast</h3>
-      <p>The pattern repeats across two decades and most of the employers above: entry-level
-        hire, rapid promotion into management. It is also my answer to the degree question —
-        the record shows what happens after someone lets me in the door.</p>
+      <h3>Flex position</h3>
+      <p>At every position I've held I do all I can to learn about all aspects of the workplace. This leads me to being in a flex position. At MapChat I went from collecting data to working with React Native, AI, databases, customer outreach, and marketing strategies. At Dire Wolf I was hired on to QA digital board games, but I was asked to help with the digital card game team, and soon after the website dev team. After that I spread out into analytics and customer reports. I took pride in being able to do anything that came down the pipe. At the Boulderado I was constantly driven to learn about all aspects of the job, from property management to bell/valet. It's a common thing wherever I go, and it serves me well in being able to understand customers' needs when it comes to tailor-made deployments.</p>
     </div>
 
     <div class="item">
-      <h3>Two and three jobs at once, for years</h3>
-      <p>I drove rideshare concurrently with Hotel Boulderado and CinemaRaven for roughly four
-        years — three jobs at a time, and both ends of the power dynamic at once: managing
-        staff by day, driving for an algorithm at night.</p>
+      <h3>Hired in at the bottom</h3>
+      <p>At Subway I was hired onto the midday shift and promoted to working alone,
+        closing down the location. At GameStop I was hired on as a seasonal employee, made permanent staff, and shortly thereafter promoted to third key. I was in charge of staffing,
+        weekly numbers, inventory, returns, and trade-ins. At the sushi bar I was hired on as a
+        dishwasher, moved to appetizers, and then the chefs took notice of me and trained me to roll. At Del Taco I was
+        hired on as a night cashier and promoted within weeks to night supervisor, with 4
+        people working under me. At the Boulderado, I was hired as third shift and worked to become a Front Desk Manager.</p>
     </div>
 
     <div class="item">
-      <h3>Quality assurance, twice over</h3>
-      <p>Formal QA in two industries. The first was a manufacturing line in 2007 — continuous
-        in-process inspection of my own output plus a formal sampling pass against spec twice
-        per shift. The second was four years testing games. A third verification thread runs
-        through hotel night audit at two properties.</p>
-    </div>
-
-    <div class="item">
-      <h3>The management arc starts long before the hotel years</h3>
-      <p>Retail supervision from 2004 &mdash; six years before the hotel. The management record
-        runs longer, and starts earlier, than a résumé arranged by job title suggests.</p>
+      <h3>QA, on a factory floor and in games</h3>
+      <p>At HCP I was a Jomar operator. I kept track of the machines and made sure their output
+        was meeting quality standards, with a sampling pass against spec twice per shift. When
+        it wasn't, I'd alert a technician to what was wrong, whether that was streaking or
+        melted bits on the makeup bottles. At Dire Wolf I was brought in on the digital board
+        game team. Reproducing customer reports became my main duty. I had a reputation there
+        for knowing the rules very well. Keeping very complicated rules interactions in mind is
+        one of the things I am proud of.</p>
     </div>
   </section>
 
@@ -184,7 +182,8 @@
   <section id="contact">
     <h2>Contact</h2>
     <p><a href="mailto:cato@catocaolan.com">cato@catocaolan.com</a></p>
-    <p>Available now for short contracts in agent evaluation, and for longer work.</p>
+    <p>Available now. I'd love to sit down and discuss what we can make together.
+      <span class="printonly">More at catocaolan.com/cv.</span></p>
   </section>
 
 </div>
@@ -200,4 +199,3 @@
 
 </body>
 </html>
-
