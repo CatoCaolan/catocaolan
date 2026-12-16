@@ -1,0 +1,100 @@
+/* Generated from tokens.json. Change values there first, then here. */
+:root {
+  color-scheme: light dark;
+  --ground: #e1eef5;
+  --plate: #f6fbfd;
+  --ink: #10302f;
+  --ink-soft: #3d5c5c;
+  --spruce: #0f5a4a;
+  --on-spruce: #f6fbfd;
+  --butter: #ffcb4d;
+  --bubblegum: #f59bbe;
+  --on-bright: #10302f;
+  --cobalt: #2c66cf;
+  --lilac: #a48bea;
+  --plum: #45207d;
+  --spruce-tone: #2f8a74;
+  --butter-tone: #e39a1b;
+  --bubblegum-tone: #d4578d;
+  --cobalt-tone: #6f9df0;
+  --lilac-tone: #7558c9;
+  --plum-tone: #7d52bd;
+  --tomato: #cf3219;
+  --on-tomato: #ffffff;
+  --step-1: 4px;
+  --step-2: 8px;
+  --step-3: 16px;
+  --step-4: 24px;
+  --step-5: 40px;
+  --step-6: 64px;
+  --step-7: 104px;
+  --radius-plate: 0px;
+  --radius-slot: 6px;
+  --radius-round: 999px;
+  --ease-spring: cubic-bezier(.3,1.9,.5,1);
+  --ease-travel: cubic-bezier(.3,1.35,.5,1);
+  --ease-roll: cubic-bezier(.35,0,.2,1);
+  --ease-feed: cubic-bezier(.45,0,.4,1);
+  --ease-emerge: cubic-bezier(.2,.6,.3,1);
+  --ease-exit: cubic-bezier(.5,0,.8,.6);
+  --time-press: 70ms;
+  --time-spring: 220ms;
+  --time-travel: 450ms;
+  --time-tap: 500ms;
+  --time-feed: 650ms;
+  --time-roll: 1100ms;
+  --tilt-hover: -3deg;
+  --tilt-press: 5deg;
+  --pattern-pitch: 20px;
+  --seam: 2px;
+  --font-hand: "Recursive", "Trebuchet MS", sans-serif;
+  --font-machine: "Recursive", "Trebuchet MS", sans-serif;
+  --font-readout: "Recursive", ui-monospace, monospace;
+}
+/* Night: follows the system unless <html data-theme="light"> is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0d2529;
+    --plate: #17383d;
+    --ink: #eaf4f4;
+    --ink-soft: #a9c6c6;
+    --spruce: #4fb497;
+    --on-spruce: #0d2529;
+    --butter: #ffcb4d;
+    --bubblegum: #f59bbe;
+    --on-bright: #10302f;
+    --cobalt: #5f8ff0;
+    --lilac: #b7a0f5;
+    --plum: #b04a9e;
+    --spruce-tone: #2b7f6b;
+    --butter-tone: #e39a1b;
+    --bubblegum-tone: #d4578d;
+    --cobalt-tone: #2f5fc4;
+    --lilac-tone: #7558c9;
+    --plum-tone: #d98bcb;
+    --tomato: #ff7558;
+    --on-tomato: #10201f;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0d2529;
+  --plate: #17383d;
+  --ink: #eaf4f4;
+  --ink-soft: #a9c6c6;
+  --spruce: #4fb497;
+  --on-spruce: #0d2529;
+  --butter: #ffcb4d;
+  --bubblegum: #f59bbe;
+  --on-bright: #10302f;
+  --cobalt: #5f8ff0;
+  --lilac: #b7a0f5;
+  --plum: #b04a9e;
+  --spruce-tone: #2b7f6b;
+  --butter-tone: #e39a1b;
+  --bubblegum-tone: #d4578d;
+  --cobalt-tone: #2f5fc4;
+  --lilac-tone: #7558c9;
+  --plum-tone: #d98bcb;
+  --tomato: #ff7558;
+  --on-tomato: #10201f;
+}
