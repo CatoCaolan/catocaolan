@@ -47,6 +47,15 @@ body{margin:0}
 .cm-ledger a{text-underline-offset:3px}
 .cm-ledger li:hover a{text-underline-offset:6px}
 .cm-ledger strong:has(a)+.role{margin-top:5px}
+/* work history: the color stack and its list share one row height */
+.stack{--row:60px;display:grid;grid-template-columns:110px minmax(0,1fr);max-width:1000px}
+.stack svg{display:block;width:100%;height:calc(var(--row)*var(--rows));overflow:visible}
+.stack polygon{stroke:var(--ink);stroke-width:2px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.stack ol{list-style:none;margin:0;padding:0}
+.stack li{height:var(--row);box-sizing:border-box;padding-left:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 200px;gap:0 20px;align-items:center;border-top:1px solid color-mix(in srgb,var(--ink-soft) 40%,transparent)}
+.stack li:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink-soft) 40%,transparent)}
+.stack strong{font-size:18px;line-height:1.2}.stack .role{font-size:16px;line-height:1.25}
+.stack .when{white-space:nowrap;text-align:right}.stack .short{display:none}
 .bell svg{max-width:300px;margin:0 auto}
 .two[data-odd]>.cm-plate:last-child{grid-column:1/-1}
 footer{margin-top:104px;border-top:var(--seam) solid var(--ink);padding:24px 40px 40px;font-size:16px;display:grid;gap:8px}
@@ -62,9 +71,18 @@ footer{margin-top:104px;border-top:var(--seam) solid var(--ink);padding:24px 40p
   .nav .cm-rail{position:fixed;z-index:5;left:0;right:0;bottom:0;width:auto;padding-bottom:12px;grid-template-columns:repeat(var(--n),1fr);background:var(--ground);border-top:var(--seam) solid var(--ink)}
   .nav .cm-rail::before{left:calc(50%/var(--n));right:calc(50%/var(--n))}
   .nav .cm-rail>i{left:calc((var(--at) + .5)*100%/var(--n) - 16px);transform:none;transition:left var(--time-travel) var(--ease-travel)}
+  .stack{grid-template-columns:54px minmax(0,1fr)}
+  .stack li{padding-left:14px;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-content:center;align-items:baseline}
+  .stack strong{font-size:17px}.stack .role{grid-column:1/3;grid-row:2;font-size:13.5px;line-height:1.15}.stack .when{font-size:13px}
+  .stack .long{display:none}.stack .short{display:inline}
   .films{--cols:40px 1fr}.films li .when{text-align:left}
   footer{padding:24px 24px 120px;margin-top:64px}
 }
+@media(max-width:385px){
+  .stack{grid-template-columns:44px minmax(0,1fr)}.stack li{padding-left:10px;gap:0 6px}
+  .stack strong{font-size:15px}.stack .when{font-size:11.5px;letter-spacing:-.02em}.stack .role{font-size:13px}
+}
+@media(max-width:345px){.stack{--row:68px}}
 @media print{
   :root,:root:not([data-theme="light"]){--ground:#fff;--plate:#fff;--ink:#000;--ink-soft:#333;--spruce:#fff;--on-spruce:#000}
   .screen,.nav,.skip,footer{display:none!important}
