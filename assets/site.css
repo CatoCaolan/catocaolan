@@ -47,6 +47,19 @@ body{margin:0}
 .cm-ledger a{text-underline-offset:3px}
 .cm-ledger li:hover a{text-underline-offset:6px}
 .cm-ledger strong:has(a)+.role{margin-top:5px}
+.kit{max-width:1000px}.kit svg{max-width:340px}
+/* game groups: closed until pressed */
+.folds{max-width:760px;border:var(--seam) solid var(--ink);display:grid;gap:var(--seam);background:var(--ink)}
+.fold summary{display:flex;align-items:center;gap:14px;min-height:64px;box-sizing:border-box;padding:12px 24px;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary svg{width:20px;height:20px;margin-left:auto;fill:currentColor;transition:transform .2s}
+.fold[open] summary svg{transform:rotate(90deg)}
+.fold[data-body=bubblegum] summary{background:var(--bubblegum);color:var(--on-bright)}
+.fold[data-body=butter] summary{background:var(--butter);color:var(--on-bright)}
+.fold[data-body=spruce] summary{background:var(--spruce);color:var(--on-spruce)}
+.fold summary:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+.cm .fold ul{list-style:none;margin:0;padding:16px 24px 20px;background:var(--plate);border-top:var(--seam) solid var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.fold li span{display:block;font-size:15px}
 /* work history: the color stack and its list share one row height */
 .stack{--row:60px;display:grid;grid-template-columns:110px minmax(0,1fr);max-width:1000px}
 .stack svg{display:block;width:100%;height:calc(var(--row)*var(--rows));overflow:visible}
