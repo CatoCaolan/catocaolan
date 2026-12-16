@@ -5,8 +5,8 @@ var open=null;
 function src(u){
   var y=u.match(/youtube\.com\/watch\?v=([\w-]+)/),v=u.match(/vimeo\.com\/(\d+)/);
   if(y)return{site:'YouTube',url:'https://www.youtube-nocookie.com/embed/'+y[1]+'?autoplay=1&playsinline=1&rel=0'};
-  /* Vimeo refused the player in testing (2026-12-16), so its films stay plain links. /portfolio/?vimeo turns the players on to test by hand. */
-  if(v&&location.search==='?vimeo')return{site:'Vimeo',url:'https://player.vimeo.com/video/'+v[1]+'?autoplay=1&dnt=1'};
+  /* Vimeo's player refuses automated browsers, so check it by hand. It played on Cato's phone, 2026-12-16. */
+  if(v)return{site:'Vimeo',url:'https://player.vimeo.com/video/'+v[1]+'?autoplay=1&dnt=1'};
 }
 function close(){
   if(!open)return;
