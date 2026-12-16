@@ -124,3 +124,9 @@
 .is-off .wf-ball{animation:wf-next 1100ms both}
 @keyframes wf-roll{from{transform:none}to{transform:translateX(var(--wait))}}
 @keyframes wf-next{0%{transform:translateX(var(--wait));animation-timing-function:var(--ease-feed)}50%{transform:translateX(var(--bin));animation-timing-function:step-end}60%{transform:translateX(var(--from));animation-timing-function:var(--ease-emerge)}100%{transform:none}}
+/* the register's arm is pulled toward the viewer: seen from the front it drops straight down, the grip grows as it nears, then both spring back up */
+.is-on .wf-arm{animation:wf-arm 900ms both}
+.is-on .wf-grip{animation:wf-grip 900ms both}
+.is-on .wf-late{transition-delay:300ms}
+@keyframes wf-arm{0%{transform:none;animation-timing-function:var(--ease-feed)}38%,46%{transform:scaleY(-.7);animation-timing-function:var(--ease-travel)}100%{transform:none}}
+@keyframes wf-grip{0%{transform:none;animation-timing-function:var(--ease-feed)}38%,46%{transform:translateY(102px) scale(1.25);animation-timing-function:var(--ease-travel)}100%{transform:none}}
