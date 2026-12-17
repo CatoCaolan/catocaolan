@@ -5,7 +5,6 @@
 .hero .row{margin-top:8px}
 .example{color:var(--ink-soft);font-size:16.5px;line-height:1.45}
 .cm-plate[data-body]:not([data-body=plate]) .example{color:inherit}
-.cm-plate[data-body=bubblegum] .cm-machine .p{fill:var(--on-bright)}
 .cm-plate:is([data-body=butter],[data-body=bubblegum]) .cm-machine .w{fill:#fff}
 /* Home: the words come first. Small machines beside them, so all six read without much scrolling (Cato's sister, 2026-12-16) */
 .hero.wf{grid-template-columns:1.6fr 1fr}.hero.wf>div{padding:48px 40px}.hero.wf h1{font-size:clamp(38px,4.6vw,62px)}.hero.wf .stage svg{max-width:340px;margin:0 auto}
@@ -120,22 +119,3 @@
   .panel{margin-top:40px!important}
 }
 @media(max-width:350px){.nav .cm-handle{font-size:13px;padding:0 12px}}
-/* the form filler: blank sheets run in, filled sheets run out; on leaving, the filled ones are filed and a new pile comes up */
-.is-on .wf-in{transform:translateX(83px);animation:wf-in 420ms var(--ease-feed) var(--d) both}
-.is-on .wf-out{transform:translateX(83px);animation:wf-in 480ms var(--ease-emerge) var(--d) both}
-.is-off .wf-out{animation:wf-file 420ms var(--ease-exit) both}
-.is-off .wf-in{animation:wf-refill 480ms var(--ease-emerge) calc(350ms + var(--d)) both}
-@keyframes wf-in{from{transform:none}to{transform:translateX(83px)}}
-@keyframes wf-file{from{transform:translateX(83px)}99.9%{transform:translate(83px,90px)}to{transform:none}}
-@keyframes wf-refill{from{transform:translateY(90px)}to{transform:none}}
-/* a ball rolls out and waits; on leaving it goes on into the bin and the next one comes up. It never rolls backward */
-.is-on .wf-ball{transform:translateX(var(--wait));animation:wf-roll 900ms var(--ease-roll) both}
-.is-off .wf-ball{animation:wf-next 1100ms both}
-@keyframes wf-roll{from{transform:none}to{transform:translateX(var(--wait))}}
-@keyframes wf-next{0%{transform:translateX(var(--wait));animation-timing-function:var(--ease-feed)}50%{transform:translateX(var(--bin));animation-timing-function:step-end}60%{transform:translateX(var(--from));animation-timing-function:var(--ease-emerge)}100%{transform:none}}
-/* the register's arm is pulled toward the viewer: seen from the front it drops straight down, the grip grows as it nears, then both spring back up */
-.is-on .wf-arm{animation:wf-arm 900ms both}
-.is-on .wf-grip{animation:wf-grip 900ms both}
-.is-on .wf-late{transition-delay:300ms}
-@keyframes wf-arm{0%{transform:none;animation-timing-function:var(--ease-feed)}38%,46%{transform:scaleY(-.7);animation-timing-function:var(--ease-travel)}100%{transform:none}}
-@keyframes wf-grip{0%{transform:none;animation-timing-function:var(--ease-feed)}38%,46%{transform:translateY(102px) scale(1.25);animation-timing-function:var(--ease-travel)}100%{transform:none}}

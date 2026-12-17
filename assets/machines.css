@@ -1,0 +1,67 @@
+/* Machines, version 2. Load after components.css. Only adds to it, nothing is overridden.
+   c: a push button's red parts. Unlike t it has no outline. */
+.cm-machine .c{fill:var(--tomato)}
+.cm-machine .mx-cord{fill:none;stroke:var(--bubblegum);stroke-width:7;stroke-linecap:round}
+.cm-plate[data-body=bubblegum] .cm-machine .mx-cord{stroke:var(--butter)}
+/* on a pink plate, pink parts turn white. Parts marked in sit on white already, so they stay pink */
+.cm-plate[data-body=bubblegum] svg.cm-machine .p{fill:#fff}
+.cm-plate[data-body=bubblegum] svg.cm-machine .p.in{fill:var(--bubblegum)}
+/* the same for yellow parts on a butter plate */
+.cm-plate[data-body=butter] svg.cm-machine .b{fill:#fff}
+.cm-plate[data-body=butter] svg.cm-machine .mx-mark{stroke:#fff}
+/* lamps: dim green when off, butter when on. --d is the wait before each one lights */
+.cm-machine .mx-off{fill:var(--spruce-tone)}
+.cm-machine .mx-lamp{opacity:0;transition:opacity 120ms}
+.is-on .mx-lamp{opacity:1;transition-delay:var(--d,0ms)}
+/* light and sound exist only while a machine runs */
+.cm-machine .mx-beam{opacity:0;transform:scaleX(.3);transition:transform var(--time-spring) var(--ease-spring),opacity .15s}
+.is-on .mx-beam{opacity:1;transform:none}
+.cm-machine .mx-mark{fill:none;stroke:var(--butter);stroke-width:9;stroke-linecap:round;opacity:0}
+.is-on .mx-mark.l{animation:mx-l .9s both}
+.is-on .mx-mark.r{animation:mx-r .9s both}
+/* gears: --r is how far one run turns each. Meshed gears turn opposite ways */
+.cm-machine .mx-gear{transform:rotate(calc(var(--k,0)*var(--r,180deg)));transition:transform var(--time-roll) var(--ease-roll)}
+.cm-machine .mx-gap{fill:none;stroke:var(--plate);stroke-width:14}
+.cm-machine .mx-run{fill:none;stroke:var(--plate);stroke-width:4;stroke-dasharray:4 11;stroke-dashoffset:calc(var(--k,0)*53px);transition:stroke-dashoffset var(--time-roll) var(--ease-roll)}
+/* the relay: the plunger goes down and the ball sets off. Once the ball is fully past the stand the plunger releases and the lamps go out */
+.cm-machine .mx-plunge{transform:translateY(-9px)}
+.is-on .mx-plunge{animation:mx-plunge 1120ms both}
+@keyframes mx-plunge{0%{transform:translateY(-9px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}9%,77.6%{transform:translateY(15px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}94%{transform:translateY(-12px);animation-timing-function:ease-in-out}100%{transform:translateY(-9px)}}
+.is-on .mx-pass{transform:translateX(var(--bin));animation:mx-pass 840ms 80ms both cubic-bezier(.35,.1,.8,.9)}
+@keyframes mx-pass{from{transform:none}to{transform:translateX(var(--bin))}}
+.is-on .mx-lamp.mx-once{opacity:0;transition:none;animation:mx-lit 80ms var(--d) both,mx-out 100ms 869ms forwards}
+@keyframes mx-lit{from{opacity:0}to{opacity:1}}
+@keyframes mx-out{to{opacity:0}}
+.is-off .mx-pass{animation:mx-pass-in 480ms var(--ease-emerge) both}
+@keyframes mx-pass-in{from{transform:translateX(var(--from))}to{transform:none}}
+/* the dispenser: the ball rolls into the box. It starts and ends hidden, so there is nothing to play on leaving */
+.is-on .mx-drop{transform:translateX(var(--bin));animation:mx-drop 880ms 240ms cubic-bezier(.4,0,.6,1) both}
+/* inside the glass: each ball takes the place of the one below it. They are all the same color, so the reset on leaving can't be seen. The two other balls get nudged */
+.is-on .mx-ball{animation:mx-ball 340ms var(--d) both cubic-bezier(.5,0,.4,1.25)}
+.is-on .mx-nudge{animation:mx-nudge 380ms var(--d) both ease-in-out}
+@keyframes mx-ball{from{transform:none}to{transform:translate(var(--x),var(--y))}}
+@keyframes mx-nudge{40%{transform:translate(-4px,3px)}75%{transform:translate(2px,-1px)}}
+@keyframes mx-drop{from{transform:none}to{transform:translateX(var(--bin))}}
+/* push button, and the bell that answers it */
+.is-on .mx-cap{animation:mx-cap .9s both}
+.is-on .mx-rock{animation:mx-rock .9s both}
+.is-on .mx-rattle{animation:mx-rattle 160ms 420ms 4}
+@keyframes mx-cap{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}9%{transform:translateY(6.8px)}14%{transform:translateY(6.8px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}30%{transform:translateY(-1.6px);animation-timing-function:ease-in-out}42%{transform:translateY(.5px);animation-timing-function:ease-in-out}52%,100%{transform:none}}
+@keyframes mx-rock{0%,8%{transform:none}14%{transform:rotate(2.8deg)}23%{transform:rotate(-2.3deg)}32%{transform:rotate(1.7deg)}41%{transform:rotate(-1.1deg)}50%{transform:rotate(.6deg)}59%{transform:rotate(-.25deg)}68%,100%{transform:none}}
+@keyframes mx-l{0%,9%{opacity:0;transform:translate(12px,8px)}18%{opacity:1}34%{opacity:1;transform:none;animation-timing-function:ease-in}70%,100%{opacity:0;transform:translate(-7px,-5px)}}
+@keyframes mx-r{0%,9%{opacity:0;transform:translate(-12px,8px)}18%{opacity:1}34%{opacity:1;transform:none;animation-timing-function:ease-in}70%,100%{opacity:0;transform:translate(7px,-5px)}}
+@keyframes mx-rattle{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+
+/* Moved here from site-prototype/assets/workflow.css, unchanged, so every machine works on every page */
+.is-on .wf-in{transform:translateX(83px);animation:wf-in 420ms var(--ease-feed) var(--d) both}
+.is-on .wf-out{transform:translateX(83px);animation:wf-in 480ms var(--ease-emerge) var(--d) both}
+.is-off .wf-out{animation:wf-file 420ms var(--ease-exit) both}
+.is-off .wf-in{animation:wf-refill 480ms var(--ease-emerge) calc(350ms + var(--d)) both}
+@keyframes wf-in{from{transform:none}to{transform:translateX(83px)}}
+@keyframes wf-file{from{transform:translateX(83px)}99.9%{transform:translate(83px,90px)}to{transform:none}}
+@keyframes wf-refill{from{transform:translateY(90px)}to{transform:none}}
+.is-on .wf-arm{animation:wf-arm 900ms both}
+.is-on .wf-grip{animation:wf-grip 900ms both}
+.is-on .wf-late{transition-delay:300ms}
+@keyframes wf-arm{0%{transform:none;animation-timing-function:var(--ease-feed)}38%,46%{transform:scaleY(-.7);animation-timing-function:var(--ease-travel)}100%{transform:none}}
+@keyframes wf-grip{0%{transform:none;animation-timing-function:var(--ease-feed)}38%,46%{transform:translateY(102px) scale(1.25);animation-timing-function:var(--ease-travel)}100%{transform:none}}
