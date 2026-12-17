@@ -98,6 +98,7 @@ footer{margin-top:104px;border-top:var(--seam) solid var(--ink);padding:24px 40p
   .stack strong{font-size:15px}.stack .when{font-size:11.5px;letter-spacing:-.02em}.stack .role{font-size:13px}
 }
 @media(max-width:345px){.stack{--row:68px}}
+.dl{display:grid;gap:14px}.dl p{margin:0}.dl .row{margin-top:10px}
 @media print{
   :root,:root:not([data-theme="light"]){--ground:#fff;--plate:#fff;--ink:#000;--ink-soft:#333;--spruce:#fff;--on-spruce:#000}
   .screen,.nav,.skip,footer{display:none!important}
