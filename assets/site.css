@@ -118,3 +118,4 @@ footer{margin-top:104px;border-top:var(--seam) solid var(--ink);padding:24px 40p
   .paper th{text-align:left;font-size:8pt}.paper td,.paper th{padding:1.6pt 8pt 1.6pt 0;border-bottom:.5pt solid #ccc}
   a{text-decoration:none!important}
 }
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:20px;margin:22px 0 26px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border:2px solid var(--ink)}.shots figcaption{margin-top:8px}
